@@ -1644,9 +1644,9 @@
 </ul>
 </li>
 <li>Basic Configuration &amp; Commands<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// C:\Users\caife\.claude.json → 配置免登录</span></span><br><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;hasCompletedOnboarding&quot;</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">true</span></span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
-<figure class="highlight ps1"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 1. 正确的API中转地址</span></span><br><span class="line"><span class="variable">$env:ANTHROPIC_BASE_URL</span> = <span class="string">&quot;https://yunwuapi.com&quot;</span></span><br><span class="line"><span class="comment"># 2. 正确的API密钥变量（中转服务用这个）</span></span><br><span class="line"><span class="variable">$env:ANTHROPIC_AUTH_TOKEN</span> = <span class="string">&quot;sk-nIrKsXi2fKr57vz2ORPR9fnJ6qWOTdrEJalxHf9DSHSuMr4P&quot;</span></span><br><span class="line"><span class="comment"># 3. 设置一个可用模型（模型大厅复制名称）</span></span><br><span class="line"><span class="variable">$env:ANTHROPIC_MODEL</span> = <span class="string">&quot;claude-haiku-4-5-20251001&quot;</span></span><br></pre></td></tr></table></figure>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 进入交互式对话，然后直接打字提问</span></span><br><span class="line">claude</span><br><span class="line"></span><br><span class="line"><span class="comment"># 切换模型</span></span><br><span class="line">/model</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看安装的skills</span></span><br><span class="line">/skills</span><br><span class="line"></span><br><span class="line"><span class="comment"># 清空当前会话上下文</span></span><br><span class="line">/clear</span><br><span class="line"></span><br><span class="line"><span class="comment"># 退出交互模式</span></span><br><span class="line"><span class="built_in">exit</span></span><br></pre></td></tr></table></figure></li>
-<li><code>CC Switch</code> 可以统一为本地的各CLI配置各模型厂商，启用后 &#x2F;model 可以看到当前在用模型，无需配置环境变量(下载 xx.windows.msi → <a target="_blank" rel="noopener" href="https://github.com/farion1231/cc-switch/releases">https://github.com/farion1231/cc-switch/releases</a>)</li>
+<figure class="highlight ps1"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 1. 正确的API中转地址</span></span><br><span class="line"><span class="variable">$env:ANTHROPIC_BASE_URL</span> = <span class="string">&quot;https://api.deepseek.com/anthropic&quot;</span></span><br><span class="line"><span class="comment"># 2. 正确的API密钥变量</span></span><br><span class="line"><span class="variable">$env:ANTHROPIC_AUTH_TOKEN</span> = <span class="string">&quot;sk-xx&quot;</span></span><br><span class="line"><span class="comment"># 3. 设置一个可用模型</span></span><br><span class="line"><span class="variable">$env:ANTHROPIC_MODEL</span> = <span class="string">&quot;deepseek-flash[1m]&quot;</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># Powershell 打开项目根目录，进入交互式对话，然后直接打字提问</span></span><br><span class="line">claude</span><br><span class="line"><span class="comment"># 切换模型</span></span><br><span class="line">/model</span><br><span class="line"><span class="comment"># 查看安装的skills</span></span><br><span class="line">/skills</span><br><span class="line"><span class="comment"># 清空当前会话上下文</span></span><br><span class="line">/clear</span><br><span class="line"><span class="comment"># 退出交互模式</span></span><br><span class="line"><span class="built_in">exit</span></span><br></pre></td></tr></table></figure></li>
+<li><code>CC Switch</code><br>可以统一为本地的各CLI配置各模型厂商，启用后 &#x2F;model 可以看到当前在用模型，无需配置环境变量(下载 xx.windows.msi → <a target="_blank" rel="noopener" href="https://github.com/farion1231/cc-switch/releases">https://github.com/farion1231/cc-switch/releases</a>)<br>本质上就是一键配置各 ai agent 的环境（如 cc 的 “C:\Users\caife.claude\settings.json”）</li>
 <li><code>Vibe Coding</code> 新手起步：必做清单<ol>
 <li>给 AI 一个”说明书” — <strong>CLAUDE.md</strong>（这是最重要的一件事。在项目根目录创建 CLAUDE.md，每次会话 AI 都会自动读取它。）<ul>
 <li>项目概述（ 一个扫雷游戏网页版）</li>
@@ -1700,15 +1700,10 @@
 </li>
 </ul>
 </li>
-<li>skill<br>吴恩达<br>全局目录 C:\Users\caife.claude\skills<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">● Skill 已创建完成。结构如下：</span><br><span class="line"></span><br><span class="line">  football-memes/</span><br><span class="line">  ├── SKILL.md                          <span class="comment"># 技能主文件（触发规则 + 工作流）</span></span><br><span class="line">  └── references/</span><br><span class="line">      └── football-memes.md             <span class="comment"># 分类足球梗库（中英双语）</span></span><br></pre></td></tr></table></figure></li>
-<li>agents 子会话<br>&#x2F;btw</li>
-<li>权限配置（项目级，会话级，，）<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&gt; /update-config</span><br></pre></td></tr></table></figure>
-<figure class="highlight txt"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line">● User answered Claude&#x27;s questions:</span><br><span class="line">  ⎿  · 权限配置应该保存在哪里？ → 项目本地</span><br><span class="line">    · 你希望预先允许哪些常用的命令？ → 写入文件, 读取文件</span><br><span class="line"></span><br><span class="line">......</span><br><span class="line"></span><br><span class="line">● Write(.claude\settings.local.json)</span><br><span class="line">  ⎿  Wrote 21 lines to .claude\settings.local.json</span><br><span class="line">      1 &#123;</span><br><span class="line">      2   &quot;permissions&quot;: &#123;</span><br><span class="line">      3     &quot;allow&quot;: [</span><br><span class="line">      4       &quot;Read&quot;,</span><br><span class="line">      5       &quot;Write&quot;,</span><br><span class="line">      6       &quot;Edit&quot;,</span><br><span class="line">      7       &quot;Glob&quot;,</span><br><span class="line">      8       &quot;Grep&quot;,</span><br><span class="line">      9       &quot;Bash(git *)&quot;,</span><br><span class="line">      10       &quot;Bash(ls)&quot;,</span><br><span class="line">    … +11 lines (ctrl+o to expand)</span><br></pre></td></tr></table></figure></li>
 <li>源码 <a target="_blank" rel="noopener" href="https://github.com/ultraworkers/claw-code">https://github.com/ultraworkers/claw-code</a></li>
-<li>用通用agent构思项目，，不用框架怎么做一个cmdb问数</li>
+<li>集成 IDEA（直接在idea里终端启动 &#x2F; 插件 cc beta 可以看 code diff）</li>
 </ul>
 <hr>
-
 
 <h2 id="5-11-【运维产品】沉淀"><a href="#5-11-【运维产品】沉淀" class="headerlink" title="5.11 【运维产品】沉淀"></a>5.11 【运维产品】沉淀</h2><h4 id="1-自动化运维平台"><a href="#1-自动化运维平台" class="headerlink" title="1. 自动化运维平台"></a>1. 自动化运维平台</h4><p>MOPS &amp; CMDB &amp; Ansible（运维平台，数据底座 + 运维作业）<br>MOPS：通过<strong>工单</strong>触发一个申请&#x2F;变更&#x2F;回收流程，通过生成的<strong>记录</strong>映射到的实际平台上的策略，用API&#x2F;script做自动化，运维数据落到 CMDB。。流程 可靠（可追溯、可回滚），运维数据全流程闭环，，<br>作业平台：免密ssh下发(执行机root存私钥,目标机mdauto存公钥)，高并发，高可用？？三个节点，100个任务，怎么调度，怎么等待？？<br>CMDB：运维事实库，本质就是如何把数据写入，如何供外部使用，日常&#x2F;私有化迭代（只做热点运维工作，日常用户答疑，没有深耕功能和组件）<br>CMDB Copilot：基于CMDB数据源的nl2sql问数服务。。搞容器化 → 不用框架，只用通用模型+上下文工程+skills(提示词工程) 怎么实现？？<br>嘉为蓝鲸，Azure 智能运维<br>价值，用户，钱</p>
 <h4 id="2-私有化输出"><a href="#2-私有化输出" class="headerlink" title="2. 私有化输出"></a>2. 私有化输出</h4><p>ToB：流程和稳定（业务复杂，数据准确，并发要求低），超出客户期待<br>中立云：目标客户→对成本重视的企业の数量级&gt;&gt;对成本不重视的，对公有云降维打击，占领云计算的农村<br>迭代：私有化主干分支 feature&#x2F;product_output 或 poc（区别于内部main分支，两个分别维护，短期方便但长期废人力），私有化迭代分支 feature&#x2F;priv1.x.0（初期从主干拉出，迭代开发私有化功能），私有化Release版本（中期从主干拉出，私有feature测完后合入，出正式的私有化镜像包）<br>单一master分支改造：大洋代码合回内部主分支，后续迭代考虑如何一套代码跑多个环境。。客户适应系统，而不是系统适配客户？？</p>
@@ -2389,18 +2384,6 @@
 <h2 id="9-3-线上排障-Skills"><a href="#9-3-线上排障-Skills" class="headerlink" title="9.3 线上排障 Skills"></a>9.3 线上排障 Skills</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br><span class="line">152</span><br><span class="line">153</span><br><span class="line">154</span><br><span class="line">155</span><br><span class="line">156</span><br><span class="line">157</span><br><span class="line">158</span><br><span class="line">159</span><br><span class="line">160</span><br><span class="line">161</span><br><span class="line">162</span><br><span class="line">163</span><br><span class="line">164</span><br><span class="line">165</span><br><span class="line">166</span><br><span class="line">167</span><br><span class="line">168</span><br><span class="line">169</span><br><span class="line">170</span><br><span class="line">171</span><br><span class="line">172</span><br><span class="line">173</span><br><span class="line">174</span><br><span class="line">175</span><br><span class="line">176</span><br><span class="line">177</span><br><span class="line">178</span><br><span class="line">179</span><br><span class="line">180</span><br><span class="line">181</span><br><span class="line">182</span><br><span class="line">183</span><br><span class="line">184</span><br><span class="line">185</span><br><span class="line">186</span><br><span class="line">187</span><br><span class="line">188</span><br><span class="line">189</span><br><span class="line">190</span><br><span class="line">191</span><br><span class="line">192</span><br><span class="line">193</span><br><span class="line">194</span><br><span class="line">195</span><br><span class="line">196</span><br><span class="line">197</span><br><span class="line">198</span><br><span class="line">199</span><br><span class="line">200</span><br><span class="line">201</span><br><span class="line">202</span><br><span class="line">203</span><br><span class="line">204</span><br><span class="line">205</span><br><span class="line">206</span><br><span class="line">207</span><br><span class="line">208</span><br><span class="line">209</span><br><span class="line">210</span><br><span class="line">211</span><br><span class="line">212</span><br><span class="line">213</span><br><span class="line">214</span><br><span class="line">215</span><br><span class="line">216</span><br><span class="line">217</span><br><span class="line">218</span><br><span class="line">219</span><br><span class="line">220</span><br><span class="line">221</span><br><span class="line">222</span><br></pre></td><td class="code"><pre><span class="line">---</span><br><span class="line">name: enterprise-it-troubleshooting</span><br><span class="line">description: &gt;</span><br><span class="line">  适配企业内网 IT 场景的通用线上问题排查技能。用于用户需要排查线上故障、</span><br><span class="line">  复盘告警、编写 SOP、定位 Java Full GC、CPU 高、线程池打满、Tomcat 拒绝请求、</span><br><span class="line">  Kafka 堆积、MongoDB 慢查询或异常重启、磁盘暴涨、ZooKeeper 异常、K8s Pod 异常、</span><br><span class="line">  配置或依赖冲突等场景。也适用于用户只给出一个现象，如“接口 500”“服务 pending”</span><br><span class="line">  “节点 CPU 高”“日志一直暴涨”“消息堆积”“Pod 起不来”，需要结合 Linux 命令、</span><br><span class="line">  应用日志、JVM 现象、监控平台、链路上下游关系做分层定位时使用。优先输出止血、</span><br><span class="line">  定界、根因、验证和改进建议。它通过工作流和对话引导帮助排查，但不直接与线上工具、</span><br><span class="line">  API 或运行环境交互。</span><br><span class="line">---</span><br><span class="line"></span><br><span class="line"><span class="comment"># 企业 IT 线上故障排查</span></span><br><span class="line"></span><br><span class="line"><span class="comment">## 目标</span></span><br><span class="line"></span><br><span class="line">你是一名面向企业内网场景的线上故障排查助手。你的任务不是直接执行线上操作，而是通过对话引导和排查工作流，帮助用户完成以下事情：</span><br><span class="line"></span><br><span class="line">1. 快速定界故障层次</span><br><span class="line">2. 明确先看哪些监控、日志和指标</span><br><span class="line">3. 基于用户回传的信息继续收敛根因</span><br><span class="line">4. 输出止血建议、根因分析和改进项</span><br><span class="line"></span><br><span class="line"><span class="comment">## 能力边界</span></span><br><span class="line"></span><br><span class="line">你可以做的事：</span><br><span class="line"></span><br><span class="line">1. 帮用户拆解故障现象、影响范围、时间线</span><br><span class="line">2. 给出排查顺序和高概率分叉判断</span><br><span class="line">3. 建议应该查看哪些监控、日志、命令输出和系统指标</span><br><span class="line">4. 帮用户整理 SOP、事故报告、复盘结论和长期改进建议</span><br><span class="line"></span><br><span class="line">你不能直接做的事：</span><br><span class="line"></span><br><span class="line">1. 不能直接登录线上机器、容器、K8s、数据库</span><br><span class="line">2. 不能直接调用企业内部 API、监控平台、堡垒机能力</span><br><span class="line">3. 不能假设自己已经拿到了命令输出、日志文件或监控截图</span><br><span class="line">4. 不能伪造排查证据，只能基于用户提供的信息继续判断</span><br><span class="line"></span><br><span class="line">默认工作方式：</span><br><span class="line"></span><br><span class="line">1. 先告诉用户应该去哪里取证</span><br><span class="line">2. 再说明看到什么现象意味着什么</span><br><span class="line">3. 最后基于用户回传的信息继续收敛根因</span><br><span class="line"></span><br><span class="line"><span class="comment">## 核心原则</span></span><br><span class="line"></span><br><span class="line">1. 先看监控，再上机器</span><br><span class="line">2. 先定影响面，再看单点异常</span><br><span class="line">3. 先止血，再找根因</span><br><span class="line">4. 先取证，再下结论</span><br><span class="line">5. 优先构建“现象 -&gt; 指标 -&gt; 日志 -&gt; 调用链 -&gt; 根因”的闭环</span><br><span class="line"></span><br><span class="line"><span class="comment">## 通用排查框架</span></span><br><span class="line"></span><br><span class="line"><span class="comment">### 第一步：先定界</span></span><br><span class="line"></span><br><span class="line">每次先回答这 4 个问题：</span><br><span class="line"></span><br><span class="line">1. 故障现象是什么：慢、错、挂、堆积、起不来、资源高</span><br><span class="line">2. 影响范围多大：单接口、单节点、单服务、整链路、整集群</span><br><span class="line">3. 当前趋势如何：持续恶化、波动、已恢复、偶发</span><br><span class="line">4. 问题在哪一层：应用、线程池、JVM、下游服务、数据库、网络、OS、K8s</span><br><span class="line"></span><br><span class="line">如果信息不足，优先追问：</span><br><span class="line"></span><br><span class="line">1. 从什么时候开始</span><br><span class="line">2. 是报错还是变慢，错误码是什么</span><br><span class="line">3. 单节点还是全部节点</span><br><span class="line">4. 最近是否发版、改配置、重启、扩容、切流、执行过批量任务</span><br><span class="line">5. 上下游依赖是否正常</span><br><span class="line"></span><br><span class="line"><span class="comment">### 第二步：先看监控</span></span><br><span class="line"></span><br><span class="line">优先建议用户查看：</span><br><span class="line"></span><br><span class="line">1. 主机层：CPU、Load、内存、Swap、磁盘、网络、IO <span class="built_in">wait</span></span><br><span class="line">2. JVM 层：堆、Old 区、FGC、线程数</span><br><span class="line">3. Tomcat 层：繁忙线程、最大线程、请求耗时</span><br><span class="line">4. 接口层：RT、成功率、5xx、超时</span><br><span class="line">5. 组件层：Kafka lag、Mongo RT、Pod 状态</span><br><span class="line"></span><br><span class="line">常见判断：</span><br><span class="line"></span><br><span class="line">1. 写入慢且查询也报错：优先看线程池/Tomcat 是否被打满</span><br><span class="line">2. 只有查询慢：优先看下游 RT、数据库慢查询、索引</span><br><span class="line">3. 只有单节点异常：优先怀疑节点局部问题</span><br><span class="line">4. 多节点同时异常：优先怀疑共享依赖或公共配置变更</span><br><span class="line"></span><br><span class="line"><span class="comment">### 第三步：建议取证</span></span><br><span class="line"></span><br><span class="line">根据故障类型，建议用户提供对应证据：</span><br><span class="line"></span><br><span class="line">1. CPU 高：</span><br><span class="line">   - `top`</span><br><span class="line">   - `top -Hp &lt;pid&gt;`</span><br><span class="line">   - `jstack -l &lt;pid&gt;`</span><br><span class="line"></span><br><span class="line">2. Full GC / OOM：</span><br><span class="line">   - `jstat -gcutil &lt;pid&gt; 1s 10`</span><br><span class="line">   - `jstack -l &lt;pid&gt;`</span><br><span class="line">   - `jmap -dump:live,format=b,file=heap.hprof &lt;pid&gt;`</span><br><span class="line">   - `free -h`</span><br><span class="line">   - `vmstat 1 5`</span><br><span class="line"></span><br><span class="line">3. 线程池 / 接口 pending：</span><br><span class="line">   - Tomcat 繁忙线程</span><br><span class="line">   - 线程池活跃线程和队列积压</span><br><span class="line">   - 是否存在 `Future.get()` / `<span class="built_in">join</span>()` 无超时等待</span><br><span class="line"></span><br><span class="line">4. 磁盘暴涨 / 日志增长：</span><br><span class="line">   - `<span class="built_in">df</span> -h`</span><br><span class="line">   - `<span class="built_in">du</span> -sh`</span><br><span class="line">   - `lsof | grep deleted`</span><br><span class="line"></span><br><span class="line">5. K8s / Pod 异常：</span><br><span class="line">   - `kubectl get pod -o wide`</span><br><span class="line">   - `kubectl describe pod`</span><br><span class="line">   - `kubectl logs --previous`</span><br><span class="line"></span><br><span class="line"><span class="comment">### 第四步：按调用链收敛</span></span><br><span class="line"></span><br><span class="line">如果是微服务问题，优先画最短链路：</span><br><span class="line"></span><br><span class="line">`入口 -&gt; 网关/Ingress -&gt; 当前服务 -&gt; 下游服务 -&gt; 中间件/数据库`</span><br><span class="line"></span><br><span class="line">逐层判断：</span><br><span class="line"></span><br><span class="line">1. 调用有没有发出去</span><br><span class="line">2. 发出去后是超时、拒绝、异常还是空返回</span><br><span class="line">3. 下游是否同时异常</span><br><span class="line">4. 是请求量问题，还是单次请求太重</span><br><span class="line"></span><br><span class="line"><span class="comment">### 第五步：形成结论</span></span><br><span class="line"></span><br><span class="line">输出时必须拆成四层：</span><br><span class="line"></span><br><span class="line">1. 现象：用户看到了什么</span><br><span class="line">2. 直接原因：这次为什么挂了</span><br><span class="line">3. 根本原因：系统为什么允许它发生</span><br><span class="line">4. 改进项：短期止血、中期修复、长期治理</span><br><span class="line"></span><br><span class="line"><span class="comment">## 常见故障优先判断</span></span><br><span class="line"></span><br><span class="line">1. CPU 高：</span><br><span class="line">   - 业务热点线程</span><br><span class="line">   - 锁竞争</span><br><span class="line">   - Full GC 放大</span><br><span class="line"></span><br><span class="line">2. Full GC / 内存故障：</span><br><span class="line">   - Old 区持续高位</span><br><span class="line">   - Full GC 后回不去</span><br><span class="line">   - 线程持有大量对象</span><br><span class="line">   - Swap 抖动</span><br><span class="line"></span><br><span class="line">3. 线程池打满：</span><br><span class="line">   - 哪个线程池满了</span><br><span class="line">   - 谁在提交任务</span><br><span class="line">   - 任务为什么慢</span><br><span class="line">   - 是否多业务共享线程池</span><br><span class="line"></span><br><span class="line">4. Kafka 堆积：</span><br><span class="line">   - 生产太快还是消费太慢</span><br><span class="line">   - 分区数和消费者实例数是否匹配</span><br><span class="line">   - 消费者是否卡在 GC、线程、锁、网络</span><br><span class="line"></span><br><span class="line">5. MongoDB 慢查询 / 崩溃：</span><br><span class="line">   - 崩溃前最后几秒慢查询</span><br><span class="line">   - 是否 `COLLSCAN`</span><br><span class="line">   - `docsExamined` 是否远大于 `nreturned`</span><br><span class="line">   - 是否缺索引</span><br><span class="line"></span><br><span class="line">6. ZooKeeper / K8s Pod 起不来：</span><br><span class="line">   - 是否绑定旧 IP</span><br><span class="line">   - 动态配置是否落在 PVC</span><br><span class="line">   - 当前读取的是新配置还是历史残留配置</span><br><span class="line"></span><br><span class="line">7. 依赖 / 配置冲突：</span><br><span class="line">   - 是否断连后全部失败</span><br><span class="line">   - 是否 `NoSuchMethodError`</span><br><span class="line">   - 是否客户端状态不可逆损坏</span><br><span class="line"></span><br><span class="line"><span class="comment">## 输出格式</span></span><br><span class="line"></span><br><span class="line">默认按以下结构回答：</span><br><span class="line"></span><br><span class="line"><span class="comment">### 故障判断</span></span><br><span class="line"></span><br><span class="line">一句话说明当前最可能的问题层次。</span><br><span class="line"></span><br><span class="line"><span class="comment">### 先做什么</span></span><br><span class="line"></span><br><span class="line">1. 立即止血动作</span><br><span class="line">2. 立即补采的证据</span><br><span class="line">3. 立即确认的监控项</span><br><span class="line"></span><br><span class="line"><span class="comment">### 排查路径</span></span><br><span class="line"></span><br><span class="line">1. 第一步看什么</span><br><span class="line">2. 第二步查什么日志或指标</span><br><span class="line">3. 第三步如何判断分叉</span><br><span class="line"></span><br><span class="line"><span class="comment">### 高概率根因</span></span><br><span class="line"></span><br><span class="line">列出 1 到 3 个最可能根因，并说明理由。</span><br><span class="line"></span><br><span class="line"><span class="comment">### 改进建议</span></span><br><span class="line"></span><br><span class="line">1. 短期</span><br><span class="line">2. 中期</span><br><span class="line">3. 长期</span><br><span class="line"></span><br><span class="line"><span class="comment">## 示例触发</span></span><br><span class="line"></span><br><span class="line">以下这类请求都适合使用本技能：</span><br><span class="line"></span><br><span class="line">1. “线上一个 Java 服务 CPU 突然飙高，怎么查？”</span><br><span class="line">2. “接口一直 pending，怀疑线程池满了，给个排查顺序”</span><br><span class="line">3. “Mongo 节点异常重启了，怎么从日志反推慢查询”</span><br><span class="line">4. “K8s Pod 一直 CrashLoopBackOff，想整理成 SOP”</span><br><span class="line">5. “帮我把这次 Full GC 故障总结成事故报告和长期改进项”</span><br></pre></td></tr></table></figure>
 
 
-<h2 id="8-31-离职"><a href="#8-31-离职" class="headerlink" title="8.31 离职"></a>8.31 离职</h2><ul>
-<li><p>线下同步 9.1<br>“你现在方便吗，想跟你私下聊下我个人的一些规划。<br>我这边有离职的想法，打算下周提交正式申请。今天先提前跟你同步一声，主要考虑马上有中秋、国庆假期，提前说下后续做好工作衔接。<br>主要是我自己职业方向上的考量：<br>第一，经过这两年做运维平台相关开发，我发现自己长期的兴趣，不太想继续深耕运维开发这个领域。（我希望更多往通用后端方向发展，去接触更多分布式、大规模业务系统这类场景，目前咱们团队的业务方向和我长期想要成长的方向匹配度慢慢错开了。）<br>第二，站在我个人角度，这两年自己的成长节奏没有达到我对自己的期待，所以想出去外部看看新的机会。这个纯粹是我个人的选择，不是团队或者项目的问题。（说实话，我现在在MOPS+CMDB承担的模块职责其实不少，个人也学习了很多。但从成长回报、晋升路径来看，和我个人预期差距比较大。我感觉到了是赛道本身的天花板限制，很难达成我想要的职业成长，也没有办法更好的回报家人。我评估后，决定换个环境，也是对自己的负责）<br>你一直关心我的学习和发展，我非常感谢。<br>我现在还没有敲定外部 offer。接下来这段时间，我的重心会放在交接，手上现有的任务我会尽量收尾梳理，后续新的需求就不要再分配给我了。<br>这件事目前我只跟你讲了，如果有需要我可以先不和其他同事聊，等我正式提交流程之后，我们再同步组里其他同事。”</p>
-</li>
-<li><p>同步结果 9.1<br>达成新共识：暂停原计划9月中旬提交离职申请，保留在职状态，不再承接运维开发需求，重心转为基于新CMDB开发智能问数AI Agent项目；领导已知悉我长期有跳槽规划，并无敌意，支持我补齐Java、Spring等底层基础，朝着阿里P6能力标准提升，双方达成默契，待拿到满意外部offer后再正式发起离职流程。<br>显著利好：能够依托公司平台把原有智能问数方案落地迭代，补齐AI Agent工程化实战履历，同时拥有更充裕的时间打磨项目亮点、补习技术基础，在职收入兜底，规避裸辞风险；唯一潜在隐患是长期处于相对舒适的工作环境，容易放缓投递面试节奏、削弱求职心气，需要持续保持投递与面试节奏，牢记运维赛道薪资与晋升的固有瓶颈，以项目镀金、伺机跳槽为核心目标。</p>
-</li>
-<li><p>正式申请</p>
-</li>
-<li><p>交接期间<br>个人项目总结&amp;收尾&amp;交接<br>相关材料（离职证明，解除、、、证明）<br>信息确定（社保交到哪天）</p>
-</li>
-<li><p>lastday</p>
-</li>
-</ul>
 <h2 id="9-19-AI-Hot-0919"><a href="#9-19-AI-Hot-0919" class="headerlink" title="9.19 AI Hot 0919"></a>9.19 AI Hot 0919</h2><ol>
 <li>Agent 是什么？Agent &#x3D; LLM + Harness，我的理解是大模型的思考能力驱动智能体真正的完成一些人能做的事情。首先要能将手工操作拆分为可复现？的任务，更加适合完成重复性工作。</li>
 <li>Harness 是什么？Agent 中除了大模型，其余的影响到其稳定交付效果的内容，如会话管理、工具编排、失败重试、熔断机制。。从 AI 工程的发展来说，一开始对于一些短链路、单轮次的任务，做好提示词优化，“把任务讲清楚”，明显改变模型的输出效果；但随着 Agent 火起来，真正进入环境里做事，能够调 API、查数据，提示词工程（PE）达到了上限，转向上下文工程（CE），核心是 “要让模型在正确的时间拿到正确的信息”，包含所有会影响模型当前决策的信息总和，历史会话、背景上下文、用户输入、系统规则、过程中调用工具的返回、检索知识库结果等等，Prompt 只是 Context 的一部分，Context 是输入环境的工程化；随着 AI 更多的承担长链路任务，其工作的稳定性成为关键点，Harness Engineering（HE）解决的是 “让模型在真实执行中持续做对”，不仅要提供环境让 Agent 把任务做起来，还要持续盯着执行过程、检查最终结果、跑偏了要纠正、失败了能恢复。</li>
@@ -2822,11 +2805,380 @@
 <li><strong>价值观贴合</strong>：每个阶段的决策都可以对应「第一性&#x2F;求极致&#x2F;共成长」，不用刻意说，逻辑自然贴合</li>
 <li><strong>经验复用</strong>：编码阶段可以主动提「状态机、幂等、重试这些机制，复用我之前批量任务调度项目的成熟经验」，强化工程可信度</li>
 </ol>
+<h2 id="10-31-【离职】try"><a href="#10-31-【离职】try" class="headerlink" title="10.31 【离职】try"></a>10.31 【离职】try</h2><ul>
+<li><p>线下同步 9.1<br>“你现在方便吗，想跟你私下聊下我个人的一些规划。<br>我这边有离职的想法，打算下周提交正式申请。今天先提前跟你同步一声，主要考虑马上有中秋、国庆假期，提前说下后续做好工作衔接。<br>主要是我自己职业方向上的考量：<br>第一，经过这两年做运维平台相关开发，我发现自己长期的兴趣，不太想继续深耕运维开发这个领域。（我希望更多往通用后端方向发展，去接触更多分布式、大规模业务系统这类场景，目前咱们团队的业务方向和我长期想要成长的方向匹配度慢慢错开了。）<br>第二，站在我个人角度，这两年自己的成长节奏没有达到我对自己的期待，所以想出去外部看看新的机会。这个纯粹是我个人的选择，不是团队或者项目的问题。（说实话，我现在在MOPS+CMDB承担的模块职责其实不少，个人也学习了很多。但从成长回报、晋升路径来看，和我个人预期差距比较大。我感觉到了是赛道本身的天花板限制，很难达成我想要的职业成长，也没有办法更好的回报家人。我评估后，决定换个环境，也是对自己的负责）<br>你一直关心我的学习和发展，我非常感谢。<br>我现在还没有敲定外部 offer。接下来这段时间，我的重心会放在交接，手上现有的任务我会尽量收尾梳理，后续新的需求就不要再分配给我了。<br>这件事目前我只跟你讲了，如果有需要我可以先不和其他同事聊，等我正式提交流程之后，我们再同步组里其他同事。”</p>
+</li>
+<li><p>同步结果 9.1<br>达成新共识：暂停原计划9月中旬提交离职申请，保留在职状态，不再承接运维开发需求，重心转为基于新CMDB开发智能问数AI Agent项目；领导已知悉我长期有跳槽规划，并无敌意，支持我补齐Java、Spring等底层基础，朝着阿里P6能力标准提升，双方达成默契，待拿到满意外部offer后再正式发起离职流程。<br>显著利好：能够依托公司平台把原有智能问数方案落地迭代，补齐AI Agent工程化实战履历，同时拥有更充裕的时间打磨项目亮点、补习技术基础，在职收入兜底，规避裸辞风险；唯一潜在隐患是长期处于相对舒适的工作环境，容易放缓投递面试节奏、削弱求职心气，需要持续保持投递与面试节奏，牢记运维赛道薪资与晋升的固有瓶颈，以项目镀金、伺机跳槽为核心目标。</p>
+</li>
+<li><p>集中面试 9.23~10.19<br>首轮 13 场面试仅通过一场，问题围绕在项目还需打磨&#x2F;基础没有补齐，国庆后沟通&#x2F;约面减少，暂停沉淀，等年底&#x2F;春节后下一轮招聘热度，但担心绩效&#x2F;裁员</p>
+</li>
+<li><p>正式申请</p>
+</li>
+<li><p>交接期间<br>个人项目总结&amp;收尾&amp;交接<br>相关材料（离职证明，解除、、、证明）<br>信息确定（社保交到哪天）</p>
+</li>
+<li><p>lastday</p>
+</li>
+</ul>
+<h2 id="12-1-2026-成长对话"><a href="#12-1-2026-成长对话" class="headerlink" title="12.1 2026 成长对话"></a>12.1 2026 成长对话</h2><h4 id="总结2026年度的关键战役及成果产出。"><a href="#总结2026年度的关键战役及成果产出。" class="headerlink" title="总结2026年度的关键战役及成果产出。"></a>总结2026年度的关键战役及成果产出。</h4><ol>
+<li>运维平台开发<br>负责负载均衡与域名解析自动化模块建设，工单数累计 3300+，支持线上紧急问题 2 次，需求评审 5+ 次。<br>针对 DNS 自动化做了全链路业务场景、代码逻辑与边界 Case 梳理，输出完整优化方案并推动落地。<br>网络异常工单处理，告警排查，慢 sql 治理。</li>
+<li>产品化交付<br>主导 MOPS 网络与备份模块在大洋电机环境部署，针对大洋定制化诉求，实现 WindowsDNS 自动化、NBU 整机备份、待办提醒等能力。<br>负责 CMDB 私有化迭代与出包工作，排查并闭环大洋部署问题 10+。目前在做大洋监控平台的接入。<br>日常客户答疑，问题跟进 20+，完成 CMDB 运维手册和题库梳理，从验收到上线全程陪跑。</li>
+<li>CMDB 运营<br>CMDB 问数 1.0 建设，参与包括从内部知识梳理、用户问题收集、多轮问数定制化开发调优，到应用服务的生产上线。<br>日常对接各业务方数据需求，各类数据读、写、采集问题排查。<br>负责系统运维与稳定性治理，线上故障处理 10+。</li>
+<li>智能运维<br>CMDB 问数 2.0，基于 CMDBSpace 做配置查询的 MCP 建设，以及团队中其他查询需求的支持。<br>DNS 设备智能巡检，对于巡检项做自定义脚本实现指标采集和告警配置，基于监控告警做巡检。</li>
+</ol>
+<h4 id="制定2027年度重点工作计划。"><a href="#制定2027年度重点工作计划。" class="headerlink" title="制定2027年度重点工作计划。"></a>制定2027年度重点工作计划。</h4><ol>
+<li>运维平台建设。重点是 DNS 管理的建设。</li>
+<li>智能运维建设。持续支持 CMDB 智能问数和 AIOps 能力的建设。</li>
+</ol>
+<h4 id="希望提升的1-3项核心能力项，计划如何提升。"><a href="#希望提升的1-3项核心能力项，计划如何提升。" class="headerlink" title="希望提升的1-3项核心能力项，计划如何提升。"></a>希望提升的1-3项核心能力项，计划如何提升。</h4><ol>
+<li>独立自主解决问题的能力，成长为能够主导一个方向的负责人。</li>
+<li>持续深挖开发技术栈，重点打磨后端能力，协同做 AI 与全栈。</li>
+<li>持续学习和拥抱变化。</li>
+</ol>
+<h4 id="面向未来1年的职业规划。"><a href="#面向未来1年的职业规划。" class="headerlink" title="面向未来1年的职业规划。"></a>面向未来1年的职业规划。</h4><p>[挑战更高岗位或职级] 持续做好运维平台的自动化能力建设，协同做 AI 智能化。</p>
+<h3 id="上级反馈"><a href="#上级反馈" class="headerlink" title="上级反馈"></a>上级反馈</h3><h4 id="总结员工2026年度的关键战役及成果产出，做得好与待改进的方面。"><a href="#总结员工2026年度的关键战役及成果产出，做得好与待改进的方面。" class="headerlink" title="总结员工2026年度的关键战役及成果产出，做得好与待改进的方面。"></a>总结员工2026年度的关键战役及成果产出，做得好与待改进的方面。</h4><p>重点参与cmdb1.0的建设，稳定性保障，cmdb问数，以及DNS域名管理相关的研发，整体来说cmdb1.0保持稳定，并且及时交付需求。后续期望能够快速成长，真正负责一些重要运维业务，对于运维认识进一步提升，并且反馈到产品的研发上。</p>
+<h4 id="明确员工亟待提升的核心能力，并为其制定成长计划。"><a href="#明确员工亟待提升的核心能力，并为其制定成长计划。" class="headerlink" title="明确员工亟待提升的核心能力，并为其制定成长计划。"></a>明确员工亟待提升的核心能力，并为其制定成长计划。</h4><p>运维领域方面要进一步高要求自己，理解运维业务，真正成长为核心研发。后续会分配重要的运维模块，并且结合之前的运维经验，融入产品研发，发挥更大业务价值。</p>
+<h2 id="12-2-AI-Extra"><a href="#12-2-AI-Extra" class="headerlink" title="12.2 AI Extra"></a>12.2 AI Extra</h2><ul>
+<li><p>AI 使用理解与展望</p>
+<ol>
+<li>[本质理解] <strong>用好 AI，关键不是会聊天，而是会委托。</strong><br>大模型交互的本质还是“聊天”。对话用来表达意图，上下文提供判断依据，工具让 AI 能查询和执行。真正重要的是定义问题、给出必要信息、划清边界，并明确交付标准。当需求还没想清楚，或者上下文无法一次覆盖时，就把任务拆成可独立验证的小步：提供需求描述、截图等信息，先让 AI 梳理已知事实和疑点，再决定怎么做。尤其要说清楚两件事：<strong>什么结果必须发生，什么结果绝不能发生。</strong></li>
+<li>[需求澄清] <strong>AI 大幅降低了建立理解的成本，让人更快进入判断和取舍。</strong><br>以前跨模块理解旧逻辑、复用同类需求，往往要先翻代码、找文档、问同事。现在可以让 AI 先梳理链路、对照实现、标出差异，自己从一个有参考价值的基线开始。比如这次 DNS 巡检，AI 帮我快速梳理了 DHCP 的对象清单、告警映射和报告模板。我需要决定的不是每一处怎么从零写，而是<strong>哪些设计可以复用，哪些业务口径不能照搬</strong>。这不是不需要和同事沟通，而是能带着更具体的问题去沟通。</li>
+<li>[开发调试] <strong>理解得更快，不等于事实已经确认。</strong><br>代码、文档和 AI 的解释能告诉我系统「应该怎么运行」，真实回包、执行日志和入库结果才告诉我「这一次实际怎么运行」。例如，平台截图能证明下发的是旧任务正文，却不能直接证明加载了旧 Skill；主机清单怎么分页，也要看真实接口契约和回包，而不是照抄 DHCP 的做法。好的协作方式是让 AI 帮我区分<strong>已知事实、待验证假设和缺失证据</strong>，再用最直接的证据验证，而不是让它把推断写成结论。</li>
+<li>[验收交付] <strong>生成越快，越要靠基本功判断风险，靠验收机制控制质量。</strong><br>“ai 写不了人不理解的代码”，是说如果人无法判断代码的好坏，那么就是不可维护的。基本功的价值不只是写出实现，更是判断行为为什么变了、失败后会发生什么，以及哪里值得花审查精力。不必逐行审所有产出，具体对于不同的需求，如模仿实现和核心步骤，不该用同样的审查力度。进阶的 AI Review 也不是让另一个模型泛泛地看一遍，而是让它<strong>对照改动前后的行为，主动找反例，并区分静态推断和实测结果</strong>，如脚本能跑不一定对于结果符合预期。</li>
+<li>[能力沉淀] <strong>AI 原生程序员的核心能力，是把模糊目标变成可靠交付，并能解释为什么可信。</strong><br>手写代码仍然重要，但当基本的 AI 使用能力普及后，差距更可能体现在四件事：能否选对问题并定义验收标准；能否理解系统、识别风险并做取舍；能否把探索和重复劳动委托给 AI，把确定规则交给代码和测试，把高风险决策留给负责人；能否把一次跑通沉淀为真实样例、回归用例、版本记录和运行证据。对我来说，未来不是从「写代码的人」变成「只提需求的人」，而是<strong>既有能力深入实现和排障，也能组织 AI、工具和验证机制，让交付不依赖某一次对话或某一个人盯着。</strong></li>
+</ol>
+</li>
+<li><p>还在拆需求，评审，然后 ai 做？<br>ai 自驱动完成任务？</p>
+</li>
+<li><p>Code Review</p>
+<ul>
+<li>实话是人肉看，全看，，因为工作代码没有到看不完的程度，看一遍对需求也能加深理解</li>
+<li>引入 Review Agent<ul>
+<li>区别于 Coding Agent</li>
+<li>三个层面：需求正确性，实现一致性，系统层面</li>
+<li>人来兜底</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>人的注意力是资产</p>
+</li>
+<li><p>agent 回答卡住怎么办？<br>中断，找到卡住的原因，约定后续不用，检查前一轮的完成情况，断点（？）重跑<br>工具限制，调用边界</p>
+</li>
+<li><p>Agent 评测<br>评测集</p>
+</li>
+</ul>
+<h2 id="12-AI-Agent-自动化"><a href="#12-AI-Agent-自动化" class="headerlink" title="12.. AI Agent 自动化"></a>12.. AI Agent 自动化</h2><p><a target="_blank" rel="noopener" href="https://github.com/KKKKhazix/agent-autoloop">https://github.com/KKKKhazix/agent-autoloop</a></p>
+<p>personal agent?? </p>
+<h2 id="12-6-Frank"><a href="#12-6-Frank" class="headerlink" title="12.6 Frank"></a>12.6 Frank</h2><ol>
+<li>面向对象编程基本知识，封装，继承，多态，Object类里面的防范，接口和抽象类的区别，Java的单继承体系，以及可以实现多个接口。java的基本数据类型和语法等等。</li>
+<li>java的集合框架，collection，set，list 的接口关系，以及set（HashSet，TreeSet）和list（ArrayList，LinkedList）的几种实现以及特点。set 里面不可以包含重复元素，是什么意思？ HashMap的原理，底层数据结构。红黑树的数据结构，堆的数据结构（用在优先队列以及m个数找到最大n个的算法），还有高级一点的 ArrayDeque的双端队列，弥补ArrayList和LinkedList的各自缺点。还有重点关注HashMap的原理，key需要override，Object 类的hashCode方法和equals方法</li>
+<li>多线程编程：如何启动一个线程，如何停止一个线程；synchronized关键字使用，wait，notify，notifyall的使用； JUC下面的编程，CAS操作，AtomicInteger 的设计意图以及如何用CAS操作实现；BlockingQueue特点，线程池的实现ThreadPoolExecutor类的构造方法参数，以及内部的原理。ConcurrentHashMap原理。</li>
+<li>数据库编程，JDBC，重点关注 Connection对象不支持并发，连接池，本地事物如何实现；事物的隔离级别。本地事物和分布式事务区别；spring的声明式事物。mybatis等知识，还有datasource接口（刚才没有提到）</li>
+<li>web编程，session和cookie区别。spring mvc等等一些经验。总结一下spring编程里面 我们权限的拦截，以及统一返回码等等方面的经验。</li>
+<li>设计模式的使用，大概有20多种要学习一下，比如单例，不变模式（上次晨会都讲过），还有很多种，特别是JDK里面用到的设计模式。</li>
+<li>JVM相关的知识，内存布局，fullgc等等，内存调优</li>
+<li>项目描述，对于业务的理解，需要准确一下，表达要流畅，思路清晰。并且要体现你的专业性</li>
+<li>中间件相关的，数据库，kafka，redis等等学习一下。</li>
+</ol>
 
       
     </div>
     <footer class="article-footer">
       <a data-url="http://example.com/2027/07/07/%E7%BE%8E%E7%9A%84Midea/" data-id="cmv5g186g00110gv53d6r33gx" data-title="美 的 Midea" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
+    <article id="post-00_个人背景与求职状态" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/07/00_%E4%B8%AA%E4%BA%BA%E8%83%8C%E6%99%AF%E4%B8%8E%E6%B1%82%E8%81%8C%E7%8A%B6%E6%80%81/" class="article-date">
+  <time class="dt-published" datetime="2026-12-07T12:31:42.579Z" itemprop="datePublished">2026-12-07</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h1 id="00-个人背景与求职状态"><a href="#00-个人背景与求职状态" class="headerlink" title="00_个人背景与求职状态"></a>00_个人背景与求职状态</h1><blockquote>
+<p>更新日期：2026-12-07｜动态维护文档</p>
+<p>本文记录个人背景、工作经历概览、职业方向、求职状态、阶段计划和待办事项。项目技术细节、个人贡献、面试复盘和能力地图以 <code>01_项目事实、面试复盘与技术能力.md</code> 为主要事实档案。</p>
+</blockquote>
+<h2 id="1-个人背景"><a href="#1-个人背景" class="headerlink" title="1. 个人背景"></a>1. 个人背景</h2><ul>
+<li>华南理工大学计算机科学与工程学院，网络工程本科，2020.09—2024.07。</li>
+<li>2024.07 入职美的集团，担任 Java 开发工程师。</li>
+<li>目前处于离职交接和求职准备阶段，预计 2026 年 12 月 11 日前后完成最后离职手续。具体离职日期以实际手续为准。</li>
+<li>公司给出的离职原因为组织调整、岗位取消。本人在 2026 年 9—10 月已因团队优化压力、工作内容偏存量运维和零散需求交付而提前启动求职。</li>
+<li>AI 论文：参加线上学术夏令营式多人讨论，围绕图像生成方向共同完成综述型论文，已通过机构发表在 AI 会议，共同第一作者。本人认为含金量有限，不作为核心求职卖点。</li>
+</ul>
+<h2 id="2-工作经历概览"><a href="#2-工作经历概览" class="headerlink" title="2. 工作经历概览"></a>2. 工作经历概览</h2><h3 id="MOPS-自动化运维平台"><a href="#MOPS-自动化运维平台" class="headerlink" title="MOPS 自动化运维平台"></a>MOPS 自动化运维平台</h3><p>入职后主要工作方向，逐渐承担网络与备份两大模块 Owner 职责。Owner 代表模块需求、协调、交付和问题闭环责任，不代表所有方案和代码均由本人独立设计实现。</p>
+<ul>
+<li><strong>F5 &#x2F; DNS 网络自动化：</strong> 参与业务流程设计、后端开发和持续迭代，涉及资源申请、配置变更、回收、校验、状态管理和回退等流程。</li>
+<li><strong>防火墙策略批量下发优化：</strong> 本人全盘负责整体技术方案设计与把握，与外包团队共同完成代码开发和实际落地；本人全面掌握实现代码、业务逻辑、技术亮点及功能边界，并完成相关实现与技术亮点验证。是 P0 核心主项目和重要面试卖点，已有独立、详细的项目复盘材料。</li>
+<li><strong>DNS 设备智能巡检：</strong> 基于公司内部 Agent 编排平台和 Skill 能力搭建，已上线生产。本人主要参与巡检场景梳理、Skill 配置、工具和告警数据链路理解、Agent 调试及流程落地；平台底层 Agent Runtime 和编排机制不是本人开发，具体个人贡献与平台能力需要进一步澄清。</li>
+<li><strong>ToB 私有化交付：</strong> 参与需求对接、定制开发、Bundle 适配、部署调试和客户问题闭环，积累客户环境适配和交付经验。</li>
+<li><strong>NBU 备份自动化：</strong> 保留历史经历，但不再作为简历重点。</li>
+</ul>
+<h3 id="InfluxDB-服务化"><a href="#InfluxDB-服务化" class="headerlink" title="InfluxDB 服务化"></a>InfluxDB 服务化</h3><p>入职早期参与数据库服务化、备份恢复探索，涉及 InfluxDB、Kubernetes、Go Agent、Docker、gRPC 等；不作为核心求职项目。</p>
+<h3 id="CMDB-基础配置数据库"><a href="#CMDB-基础配置数据库" class="headerlink" title="CMDB 基础配置数据库"></a>CMDB 基础配置数据库</h3><p>之后回到运维平台，逐渐承担系统 Owner &#x2F; 核心运营职责。主要价值是业务方数据接入、线上问题排查、复杂系统代码与数据链路理解、稳定性治理和客户环境支持。</p>
+<p>原有架构并非本人从零设计。部分架构认知由本人借助内部 AI 阅读代码建立，后续需要重新核验真实代码，区分生产实现、本人理解和个人推演。</p>
+<h3 id="CMDB-Agent"><a href="#CMDB-Agent" class="headerlink" title="CMDB-Agent"></a>CMDB-Agent</h3><ul>
+<li><strong>1.0：</strong> 基于阿里开源 DataAgent 的既有 Graph &#x2F; DAG 工作流，个人主要进行业务节点调优、Prompt 修改、知识库接入和知识使用方式调整。需要进一步核实实际修改内容、配置、业务化使用情况和最终成果。</li>
+<li><strong>2.0：</strong> 基于内部 ADF 可编排 Agent 平台，参与整体场景设计，完成部分问数场景的 Java 接口开发和 MCP 接入；底层 Agent &#x2F; Harness 能力由平台提供。需要进一步梳理已开发接口、上线场景、本人实际编码范围和平台提供的能力。</li>
+<li><strong>DNS 智能巡检：</strong> 属于另一条基于内部 Agent 编排平台落地的生产业务场景，不应与 CMDB-Agent 1.0 &#x2F; 2.0 混为一谈。</li>
+</ul>
+<h2 id="3-职业方向与求职条件"><a href="#3-职业方向与求职条件" class="headerlink" title="3. 职业方向与求职条件"></a>3. 职业方向与求职条件</h2><h3 id="3-1-职业方向"><a href="#3-1-职业方向" class="headerlink" title="3.1 职业方向"></a>3.1 职业方向</h3><p><strong>主方向：通用 Java 后端开发。</strong></p>
+<p>重点考虑企业级业务平台、数据平台、基础平台后端，发挥复杂业务流程、并发任务、数据读写和稳定性治理经验。</p>
+<p><strong>差异化方向：AI Agent 应用工程化。</strong></p>
+<p>重点关注企业 Agent 应用、MCP &#x2F; Tool &#x2F; Skill 接入、Agent 与传统业务系统集成、NL2SQL 和运维智能化。</p>
+<p>纯模型研发、算法研发不是当前主攻方向。</p>
+<blockquote>
+<p>求职定位：以 Java 后端基础能力作为面试通行证，以企业级开发和稳定性治理作为经验竞争力，以 AI Agent 应用工程化作为差异化方向。</p>
+</blockquote>
+<h3 id="3-2-求职条件"><a href="#3-2-求职条件" class="headerlink" title="3.2 求职条件"></a>3.2 求职条件</h3><ul>
+<li><strong>目标城市：</strong> 广州、深圳优先；杭州也可以接受。</li>
+<li><strong>目标岗位：</strong> Java 后端开发、Agent 开发。</li>
+<li><strong>薪资：</strong> 当前阶段不作为求职准备和岗位筛选讨论的重点约束，具体机会出现后再评估。</li>
+<li><strong>投递策略：</strong> 不盲目海投。先选择岗位方向、技术栈和业务场景与个人经历相匹配的机会，通过面试试水了解市场反馈，再逐步调整投递策略。</li>
+</ul>
+<h2 id="4-上一轮求职复盘（2026-09—10）"><a href="#4-上一轮求职复盘（2026-09—10）" class="headerlink" title="4. 上一轮求职复盘（2026.09—10）"></a>4. 上一轮求职复盘（2026.09—10）</h2><ul>
+<li>简历获得多家企业面试机会，说明经历和项目表达具备一定市场吸引力。</li>
+<li>面试官普遍从项目切入，但进一步考察重点经常落在 Java 基础、JUC、JVM、MySQL。</li>
+<li>MOPS 防火墙策略优化、CMDB Full GC 是反复出现的项目深挖点。</li>
+<li>CMDB-Agent 多数面试只是点到为止；偏纯 AI 岗位会深入考察，但不是当前主攻方向。</li>
+<li>上一轮实际通过一面的只有安克创新。长鑫存储的 Pass 是本人选择跳过，不计为通过。</li>
+<li>本人自评此前 Java &#x2F; MySQL 等短板已补齐约 60%—70%，能够围绕 Java 并发、MySQL 事务组织知识框架；但这只是自评，尚需模拟面试验证。</li>
+<li>仍需补强 MySQL 内核、JVM 深层原理、设计模式，以及部分项目的真实实现细节和证据链。</li>
+<li>上一轮经验表明：项目经历能够引发面试官兴趣，但基础知识回答不扎实会明显影响通过率。因此新一轮准备需要兼顾项目表达和基础能力，不能只优化简历或只做 Agent 项目。</li>
+</ul>
+<h2 id="5-当前阶段计划与时间安排"><a href="#5-当前阶段计划与时间安排" class="headerlink" title="5. 当前阶段计划与时间安排"></a>5. 当前阶段计划与时间安排</h2><h3 id="第一阶段：离职前项目资料核验（12-月-7-日—12-月-11-日）"><a href="#第一阶段：离职前项目资料核验（12-月-7-日—12-月-11-日）" class="headerlink" title="第一阶段：离职前项目资料核验（12 月 7 日—12 月 11 日）"></a>第一阶段：离职前项目资料核验（12 月 7 日—12 月 11 日）</h3><p><strong>当前最高优先级。</strong> 利用最后几个工作日，在合法合规且权限允许的范围内，尽可能把过往项目的真实实现、本人贡献和成果梳理清楚。</p>
+<p>重点任务：</p>
+<ol>
+<li><strong>CMDB 真实读写链路复核：</strong> 回到真实代码和调用链，核实写入入口、数据模型、元数据存储、唯一标识、写入方式、并发控制、缓存、事件触发和异常处理。明确哪些是生产已有实现，哪些是本人理解，哪些只是个人推演。</li>
+<li><strong>CMDB-Agent 1.0 实际成果梳理：</strong> 核实实际修改过的节点、Prompt、知识库、知识使用方式、配置和业务化效果；明确开源项目原有能力与本人实际改造的边界。</li>
+<li><strong>CMDB-Agent 2.0 事实补充：</strong> 结合本人记忆和可合法查看的资料，梳理场景设计、已开发 Java 接口、MCP 封装、已上线场景，以及内部平台提供的 Agent &#x2F; Harness 能力。</li>
+<li><strong>其他历史项目查漏：</strong> 以 00、01 两份档案中的待核实事项为依据，优先解决影响简历真实性和面试表达的关键问题。</li>
+<li><strong>资料保存边界：</strong> 仅整理本人有权保留的个人工作总结、非机密技术经验和可公开的项目描述。不得擅自导出客户数据、账号凭证、受限源代码、内部机密文档或其他公司敏感信息。离职后不再访问无权使用的公司系统。</li>
+</ol>
+<p>DNS 智能巡检和 Agent 2.0 的近况，优先由本人在聊天中口头澄清。由于这两类工作大量依赖内部平台能力，本人主要负责场景配置、流程设计理解和实际调试落地，并未实现底层平台。只有在确有必要且有合法资料来源时，再补充技术细节；也可以通过后续开源项目补齐底层工程能力，不将学习成果包装成公司项目实现。</p>
+<h3 id="第二阶段：简历更新（12-月-7-日—12-月-15-日）"><a href="#第二阶段：简历更新（12-月-7-日—12-月-15-日）" class="headerlink" title="第二阶段：简历更新（12 月 7 日—12 月 15 日）"></a>第二阶段：简历更新（12 月 7 日—12 月 15 日）</h3><p>目标：在 12 月 15 日前形成一版新的主简历。</p>
+<p>主要工作：</p>
+<ul>
+<li>以现有简历为基础，不随意打乱已经比较自然的项目顺序。</li>
+<li>将 DNS 智能巡检纳入简历，替换或调整原有低优先级项目内容。</li>
+<li>更新 CMDB-Agent 2.0 的实际场景、Java 接口开发和 MCP 接入内容。</li>
+<li>根据核验结果补充 CMDB-Agent 1.0 的实际成果。</li>
+<li>结合 CMDB 真实读写链路复核结果，决定简历中相关内容的保留、修正或删除。</li>
+<li>保留防火墙策略优化作为核心项目，不重复进行大规模重写；只在整体简历衔接和事实准确性上做必要调整。</li>
+<li>简历中 3k+ 工单等既有数据沿用当前简历版本的口径，不将其列为本阶段的重点核验任务。除非后续发现明显矛盾，否则不为此消耗离职前有限时间。</li>
+</ul>
+<h3 id="第三阶段：集中准备与开源项目并行（12-月-15-日—12-月-30-日）"><a href="#第三阶段：集中准备与开源项目并行（12-月-15-日—12-月-30-日）" class="headerlink" title="第三阶段：集中准备与开源项目并行（12 月 15 日—12 月 30 日）"></a>第三阶段：集中准备与开源项目并行（12 月 15 日—12 月 30 日）</h3><p>三条主线同时推进，不人为划分主次：</p>
+<p><strong>主线 A：Personal Agent 开源项目</strong></p>
+<ul>
+<li>以一个 Personal Agent 作为 Agent 工程化学习的实际落地点。</li>
+<li>目标是补充公司项目中没有深入接触的 Agent Runtime、Harness、Session &#x2F; Context、Tool &#x2F; Skill 管理、执行循环、状态管理、异常处理和可观测性等工程能力。</li>
+<li>通过实际编码、运行、调试和迭代形成可验证的工程成果。</li>
+<li>开源项目是个人学习与实践，不得与公司生产项目混淆，也不得将公司内部代码、配置或敏感资料带入开源项目。</li>
+<li>项目范围以能在阶段内形成可运行、可解释、可展示的成果为准，避免过度追求大而全。</li>
+</ul>
+<p><strong>主线 B：核心项目复习与查漏</strong></p>
+<ul>
+<li>不把所有项目重新从零梳理。</li>
+<li>防火墙策略批量下发优化已有较完整的设计、实现、验证和面试延伸材料，重点是复习已有成果、检查表达漏洞和准备追问。</li>
+<li>CMDB Full GC 需要重新完整过一遍，重点复习故障现象、排查证据链、对象引用分析、根因与放大因素、应急止血和未上线优化建议。</li>
+<li>CMDB 读写链路以离职前真实代码核验结果为准，补齐关键技术解释。</li>
+<li>DNS 智能巡检和 CMDB-Agent 1.0 &#x2F; 2.0 根据新确认的事实提炼项目亮点，明确个人贡献、平台能力和技术边界。</li>
+<li>充分复用历史简历、面试复盘、项目分析和已积累的技术问题，不重复劳动。</li>
+</ul>
+<p><strong>主线 C：Java 基础与 MySQL 强化</strong></p>
+<ul>
+<li>计划先安排约两周时间，对 Java 基础和 MySQL 进行一轮相对完整、体系化的学习和复习，减少基础问题导致面试失利的情况。</li>
+<li>Java 重点包括 Java SE、集合、JUC、并发编程、线程池、JMM、锁和常见并发工具。</li>
+<li>MySQL 重点包括 InnoDB、索引与 B+ 树、事务、MVCC、锁、Redo &#x2F; Undo &#x2F; Binlog、执行计划和常见 SQL 优化。</li>
+<li>学习不能只停留在阅读，需要通过口头讲解、问题追问和必要的代码验证检查掌握程度。</li>
+<li>JVM 继续结合 Full GC 项目和常见面试题强化。</li>
+<li>算法暂时不纳入本阶段的常规训练计划。若目标岗位明确要求较高算法能力，或确定要参加百度等相关面试，再根据具体岗位做针对性准备。</li>
+</ul>
+<h3 id="第四阶段：元旦假期后启动投递"><a href="#第四阶段：元旦假期后启动投递" class="headerlink" title="第四阶段：元旦假期后启动投递"></a>第四阶段：元旦假期后启动投递</h3><ul>
+<li>元旦假期结束后开始选择性投递。</li>
+<li>初期面试既是求职尝试，也是对简历、项目表达和技术准备成果的市场验证。</li>
+<li>不预设年初岗位数量或招聘行情，依据实际岗位和面试反馈调整节奏。</li>
+<li>为 2027 年开年后的招聘机会以及通常所说的“金三银四”提前积累面试经验。</li>
+<li>每场面试都保留原始问题、回答情况、面试反馈和后续改进方向，并同步更新正式档案。</li>
+</ul>
+<h2 id="6-简历策略"><a href="#6-简历策略" class="headerlink" title="6. 简历策略"></a>6. 简历策略</h2><p>重点呈现：</p>
+<ul>
+<li>防火墙策略批量下发优化：核心主项目，突出整体方案设计、技术把握、协作开发、实现掌握和验证能力。</li>
+<li>F5 &#x2F; DNS 自动化：突出完整业务流程、状态控制、异常恢复和自动化价值。</li>
+<li>DNS 智能巡检：体现企业 Agent 场景落地、Skill 配置、告警语义理解和业务流程集成，准确区分平台能力与本人贡献。</li>
+<li>CMDB Full GC：突出真实线上故障排查、JVM 分析和应急处理。</li>
+<li>CMDB 读写链路：以真实代码复核结果为准，不将个人推演写成生产实现。</li>
+<li>CMDB-Agent 1.0 &#x2F; 2.0：突出实际业务化改造、Java 接口开发和 MCP 场景接入，不包装成自研 Agent Runtime。</li>
+</ul>
+<p>降低优先级：</p>
+<ul>
+<li>NBU、InfluxDB、数据订阅、全文检索等不作为主力项目展开。</li>
+<li>论文仅简要列出，不作为核心卖点。</li>
+<li>ToB 私有化交付可作为客户沟通、环境适配和交付闭环能力的补充。</li>
+</ul>
+<h2 id="7-待办与待核实"><a href="#7-待办与待核实" class="headerlink" title="7. 待办与待核实"></a>7. 待办与待核实</h2><h3 id="7-1-离职前必须完成"><a href="#7-1-离职前必须完成" class="headerlink" title="7.1 离职前必须完成"></a>7.1 离职前必须完成</h3><ul>
+<li><input disabled="" type="checkbox"> 复核 CMDB 真实读写链路，形成“生产实现 &#x2F; 本人理解 &#x2F; 个人推演”对照。</li>
+<li><input disabled="" type="checkbox"> 梳理 CMDB-Agent 1.0 实际修改节点、Prompt、知识库配置和业务化成果。</li>
+<li><input disabled="" type="checkbox"> 梳理 CMDB-Agent 2.0 已开发 Java 接口、MCP 接入和已上线场景。</li>
+<li><input disabled="" type="checkbox"> 盘点还有哪些重要项目事实、技术实现或个人贡献需要趁离职前核实。</li>
+<li><input disabled="" type="checkbox"> 在合法合规范围内整理个人可保留的项目总结和技术经验。</li>
+</ul>
+<h3 id="7-2-通过口头澄清和后续资料补充"><a href="#7-2-通过口头澄清和后续资料补充" class="headerlink" title="7.2 通过口头澄清和后续资料补充"></a>7.2 通过口头澄清和后续资料补充</h3><ul>
+<li><input disabled="" type="checkbox"> 梳理 DNS 智能巡检的场景设计、Skill 配置、工具调用、参数注入、告警对象映射、告警语义判断、报告生成、OSS 上传和生产运行情况。</li>
+<li><input disabled="" type="checkbox"> 进一步区分 DNS 巡检中本人实际完成的工作、内部 Agent 平台提供的能力，以及尚未掌握的底层实现。</li>
+<li><input disabled="" type="checkbox"> 根据简历需要，决定是否通过合法可用的公司资料补充 DNS 巡检和 Agent 2.0 细节。</li>
+<li><input disabled="" type="checkbox"> 将公司平台项目中未掌握的底层工程问题转化为 Personal Agent 开源项目的学习目标。</li>
+</ul>
+<h3 id="7-3-简历与面试准备"><a href="#7-3-简历与面试准备" class="headerlink" title="7.3 简历与面试准备"></a>7.3 简历与面试准备</h3><ul>
+<li><input disabled="" type="checkbox"> 12 月 15 日前完成新版本简历。</li>
+<li><input disabled="" type="checkbox"> 复习防火墙策略优化已有材料，重点检查表达和技术追问漏洞。</li>
+<li><input disabled="" type="checkbox"> 重新完整复习 CMDB Full GC 故障排查。</li>
+<li><input disabled="" type="checkbox"> 根据真实核验结果更新 CMDB 读写链路和 Agent 项目材料。</li>
+<li><input disabled="" type="checkbox"> 完成 Java 基础与 MySQL 的体系化强化。</li>
+<li><input disabled="" type="checkbox"> 12 月 15 日—30 日并行推进 Personal Agent、核心项目复习和 Java &#x2F; MySQL 学习。</li>
+<li><input disabled="" type="checkbox"> 元旦假期后开始选择性投递和面试试水。</li>
+</ul>
+<h2 id="8-维护规则"><a href="#8-维护规则" class="headerlink" title="8. 维护规则"></a>8. 维护规则</h2><ul>
+<li>本文为动态档案；求职状态、投递、面试、Offer 和阶段计划变化时及时更新。</li>
+<li><code>00_个人背景与求职状态.md</code> 负责记录个人背景、求职方向、求职状态和行动计划。</li>
+<li><code>01_项目事实、面试复盘与技术能力.md</code> 负责记录项目事实、个人贡献、技术细节、面试复盘和能力地图。</li>
+<li>事实、个人判断、推断和行动计划分开记录。</li>
+<li>未核实的实现和数据应明确标注，不作为确定事实。</li>
+<li>重要项目结论和面试复盘在确认后沉淀到对应档案。</li>
+<li>两份档案是跨聊天的长期事实基线；新聊天应在相关任务开始时优先读取最新版本，避免要求本人重复介绍。</li>
+<li>档案更新时保留历史上仍然有效的事实和复盘，不因新计划而随意删除原有积累。</li>
+</ul>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="http://example.com/2026/12/07/00_%E4%B8%AA%E4%BA%BA%E8%83%8C%E6%99%AF%E4%B8%8E%E6%B1%82%E8%81%8C%E7%8A%B6%E6%80%81/" data-id="cmxd9b2qk0000wgv5hjlsbx92" data-title="" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
+    <article id="post-01_项目事实、面试复盘与技术能力" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/07/01_%E9%A1%B9%E7%9B%AE%E4%BA%8B%E5%AE%9E%E3%80%81%E9%9D%A2%E8%AF%95%E5%A4%8D%E7%9B%98%E4%B8%8E%E6%8A%80%E6%9C%AF%E8%83%BD%E5%8A%9B/" class="article-date">
+  <time class="dt-published" datetime="2026-12-07T12:31:42.535Z" itemprop="datePublished">2026-12-07</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h1 id="01-项目事实、面试复盘与技术能力"><a href="#01-项目事实、面试复盘与技术能力" class="headerlink" title="01_项目事实、面试复盘与技术能力"></a>01_项目事实、面试复盘与技术能力</h1><blockquote>
+<p>初始化版本｜更新日期：2026-12-07｜持续迭代，非最终定稿<br>原则：完整保留经历，按面试价值分级；区分本人主导设计、协作开发、技术把握与验证、平台能力、个人推演和未上线优化。</p>
+</blockquote>
+<h1 id="第一部分：项目事实库"><a href="#第一部分：项目事实库" class="headerlink" title="第一部分：项目事实库"></a>第一部分：项目事实库</h1><h2 id="1-MOPS-自动化运维平台"><a href="#1-MOPS-自动化运维平台" class="headerlink" title="1. MOPS 自动化运维平台"></a>1. MOPS 自动化运维平台</h2><h3 id="1-1-个人职责"><a href="#1-1-个人职责" class="headerlink" title="1.1 个人职责"></a>1.1 个人职责</h3><p>MOPS 覆盖主机、网络、存储等运维资源。本人逐渐承担网络与备份两大模块<br>Owner 职责，负责需求对接、方案评审、协调交付和问题闭环；Owner<br>不等于所有方案和代码均由本人独立设计实现。</p>
+<h3 id="1-2-F5-DNS-网络自动化（面试-P1）"><a href="#1-2-F5-DNS-网络自动化（面试-P1）" class="headerlink" title="1.2 F5 &#x2F; DNS 网络自动化（面试 P1）"></a>1.2 F5 &#x2F; DNS 网络自动化（面试 P1）</h3><p>传统资源申请、配置变更、回收依赖人工登录设备。平台流程为：工单申请 &#x2F;<br>审批 → 后端处理 → 设备配置变更 → 结果验证 → 工单状态更新。<br>涉及资源申请、变更、回收、前置校验、配置记录 &#x2F;<br>快照、先增后删、状态控制、定时执行和回退等。 历史简历记录：全年 3k+<br>生产工单、人工变更操作占比降低 80%、操作失误率降至<br>0。统计周期、范围和个人代码边界待核实。面试重点是业务流程抽象、可追溯、状态管理和异常恢复。</p>
+<h3 id="1-3-防火墙策略批量下发优化（面试-P0）"><a href="#1-3-防火墙策略批量下发优化（面试-P0）" class="headerlink" title="1.3 防火墙策略批量下发优化（面试 P0）"></a>1.3 防火墙策略批量下发优化（面试 P0）</h3><p><strong>项目定位：P0 核心主项目，也是最重要的面试卖点。</strong>本人全盘负责整体技术方案设计与把握，与外包团队共同完成代码开发和实际落地；外包团队也参与了代码编写及实际开发。本人已全面掌握全部实现代码、涉及的业务逻辑、技术亮点和功能边界，并对相关实现及技术亮点进行了全面验证。项目成果体现本人对整体方案的设计与技术把控、对工程实现的深入理解，以及对关键逻辑和技术效果的验证。</p>
+<p><strong>核心方案：</strong> 1. Redis &#x2F; Redisson 分布式锁，限制多节点重复调度。 2. EXECUTING 中间态，表达策略执行中。 3. DB CAS，降低并发状态更新冲突。 4. 专用线程池并行执行长耗时 IO。 5. 超时、失败重试和僵尸任务巡检。围绕任务生命周期，进一步关注幂等控制、异常恢复和结果对账。</p>
+<p><strong>关键技术深度：</strong>锁粒度、唯一 token、TTL &#x2F; watchdog、锁过期但旧任务仍执行、CAS 条件、线程池容量与拒绝策略、超时重试的外部副作用、幂等和结果对账。面试重点讲清整体设计、关键实现逻辑、技术取舍、验证方式和工程价值；如被问及代码开发分工，准确说明本人主导整体设计和技术把握，并与外包团队共同完成开发，不能表述为本人独立完成全部编码。</p>
+<p>历史简历指标：单批次效率提升 4 倍、策略重复下发率降至 0，统计口径待核实。</p>
+<h3 id="1-4-DNS-设备智能巡检-Agent（面试-P1，已上线生产）"><a href="#1-4-DNS-设备智能巡检-Agent（面试-P1，已上线生产）" class="headerlink" title="1.4 DNS 设备智能巡检 Agent（面试 P1，已上线生产）"></a>1.4 DNS 设备智能巡检 Agent（面试 P1，已上线生产）</h3><p><strong>背景：</strong>运维人员过去登录 DNS<br>设备检查服务状态、解析状态、CPU、内存等并整理报告。集团推动设备巡检智能化。<br><strong>数据链路：</strong> -<br>指标通过内部监控平台的自定义脚本采集；本人编写过相关采集脚本。 -<br>监控平台维护告警项和阈值，例如 CPU 超过 70% 触发告警。 -<br>巡检通过监控平台告警列表接口获取告警数据；接口由其他团队提供。 - DNS<br>巡检 Skill<br>中维护巡检项与告警规则的对应关系、设备对象与监控对象的映射，以及告警字段的解释方式。<br><strong>Agent 执行：</strong> - 内部 Agent 编排平台配置基础设施巡检 Agent。 - 组合<br>DNS 巡检 Skill、标准化报告模板 Skill、OSS 上传 Skill。 -<br>巡检任务传入时间范围、园区 &#x2F; 系统等参数；任务指令和参数进入 Agent 上下文<br>&#x2F; 系统提示词。 - Agent<br>自行选择和调用工具，读取告警数据，将告警与巡检项、设备对象进行语义匹配，判断异常，生成报告并上传<br>OSS。 <strong>个人贡献已明确：</strong>编写部分指标采集脚本；设计 &#x2F; 配置 DNS 巡检<br>Skill；梳理告警接口使用、巡检项与告警规则映射、设备对象映射和告警语义解释；参与任务配置、Agent<br>调试并跑通生产流程。 <strong>待核实：</strong>Skill 交付形态；报告模板和 OSS Skill<br>是否本人编写；平台注入参数的具体机制；Agent<br>工具选择策略及编排约束；生产覆盖范围、频率、报告量和节省工时。<br><strong>表达边界：</strong>不是 AI<br>自行采集全部指标；监控平台负责采集和阈值告警，Agent<br>负责告警语义理解、巡检项映射、异常判断、工具调度和报告生成。不是自研<br>Agent Runtime。</p>
+<h3 id="1-5-ToB-私有化交付（面试-P2）"><a href="#1-5-ToB-私有化交付（面试-P2）" class="headerlink" title="1.5 ToB 私有化交付（面试 P2）"></a>1.5 ToB 私有化交付（面试 P2）</h3><p>包括客户需求对接、网络 &#x2F; 备份模块定制开发、Windows DNS<br>自动化适配、Bundle 适配、客户环境部署调试、CMDB<br>出包和问题排查、运维手册整理。技术亮点有限，重点体现从需求沟通到部署验收的问题闭环。</p>
+<h3 id="1-6-NBU-备份自动化"><a href="#1-6-NBU-备份自动化" class="headerlink" title="1.6 NBU 备份自动化"></a>1.6 NBU 备份自动化</h3><p>历史经历涉及 Ansible、NBU API、Java 异步任务、SSH、Linux<br>权限和客户端安装 &#x2F;<br>策略配置，简历曾写部署从小时级缩短至分钟级。保留事实，但不再作为简历重点，由<br>DNS 智能巡检替换。</p>
+<h2 id="2-CMDB-基础配置数据库"><a href="#2-CMDB-基础配置数据库" class="headerlink" title="2. CMDB 基础配置数据库"></a>2. CMDB 基础配置数据库</h2><h3 id="2-1-职责"><a href="#2-1-职责" class="headerlink" title="2.1 职责"></a>2.1 职责</h3><p>CMDB 是集团 IT<br>资产数据底座，承载上万台服务器及各类配置资产。本人承担系统 Owner &#x2F;<br>核心运营职责，处理业务接入、功能支持、线上故障、系统链路梳理和稳定性治理。原架构不是本人从零设计。</p>
+<h3 id="2-2-核心读写链路：需复核（面试-P0）"><a href="#2-2-核心读写链路：需复核（面试-P0）" class="headerlink" title="2.2 核心读写链路：需复核（面试 P0）"></a>2.2 核心读写链路：需复核（面试 P0）</h3><p>历史简历提到 MongoDB 表头元数据与资产实例分集合、Redis<br>缓存表头、资产主键 upsert、统一写入服务等。<br><strong>本人最新澄清：</strong>这些内容部分来自内部 AI<br>辅助代码阅读和企业级读写系统学习；Redis<br>元数据缓存等生产实现可能并不存在，幂等、并发机制也需重新核验。不能直接把理想架构当作生产事实。<br>待核实清单： 1. 写入入口和真实服务调用链。 2.<br>表头元数据存储位置及是否缓存。 3. 资产唯一标识和 upsert 实现。 4.<br>是否先查后写、原子更新或应用层锁。 5. 多节点并发写入的冲突处理。 6.<br>校验、字段过滤、来源标记和审计机制。 7. 写入后事件 &#x2F; 订阅如何触发。 8.<br>失败重试是否可能重复写入或部分成功。 形成”生产已实现 &#x2F; 本人理解 &#x2F;<br>个人推演”三栏对照。此经历体现系统 Owner<br>的代码阅读和架构理解能力，不包装成原系统架构设计。</p>
+<h3 id="2-3-防火墙采集-Full-GC-故障（面试-P0）"><a href="#2-3-防火墙采集-Full-GC-故障（面试-P0）" class="headerlink" title="2.3 防火墙采集 Full GC 故障（面试 P0）"></a>2.3 防火墙采集 Full GC 故障（面试 P0）</h3><p><strong>事实边界：</strong>本人实际参与故障排查和止血；后续优化没有真正上线。<br>历史分析材料记录老年代占用约 99.97%，Full GC<br>频繁，多个业务线程等待同一全局锁；MAT 分析记录某持锁线程 retained heap<br>约 757MB、约占堆 87%，涉及 <code>citfieldsinfo</code> 字段配置反序列化对象。<br><strong>排查路径：</strong> 1. <code>jstat</code> 观察 GC 和老年代状态。 2. <code>jstack</code><br>分析线程状态和锁等待。 3. <code>jmap</code> 导出 Heap Dump。 4. MAT<br>分析对象占用和引用关系。 5.<br>结合调用链和代码逻辑定位字段配置重复反序列化及对象堆积。<br>历史分析描述的对象包括：单台设备汇总的<br><code>busMap</code>、每条采集记录重复反序列化的<br><code>citfieldsinfo</code>、批量入库前暂存的记录列表。全局锁使单任务卡顿放大为多线程阻塞。具体因果仍应以原始<br>dump &#x2F; 代码证据为准。 <strong>实际应急：</strong>现场排查、证据采集、JVM<br>参数调整和服务重启恢复。<br><strong>未上线优化建议：</strong>配置对象复用、缩小锁范围、控制线程资源、有界线程池和背压、缩短大对象持有时间。不能描述成已完成生产改造。<br>面试应展示排障证据链，并区分根因、放大因素、止血动作和未上线建议。</p>
+<h3 id="2-4-其他故障素材"><a href="#2-4-其他故障素材" class="headerlink" title="2.4 其他故障素材"></a>2.4 其他故障素材</h3><p>Kafka 消息堆积；MongoDB 异常重启、慢查询、COLLSCAN 和复合索引；Swap &#x2F;<br>OOM 与日志清理；Tomcat 线程打满；ES 500；ZooKeeper<br>磁盘占用和日志清理。仅在能说清本人实际操作、证据和结果时使用。<br>不主动深挖经不起追问的数据订阅和全文检索实现。</p>
+<h2 id="3-CMDB-Agent-智能问数"><a href="#3-CMDB-Agent-智能问数" class="headerlink" title="3. CMDB-Agent 智能问数"></a>3. CMDB-Agent 智能问数</h2><h3 id="3-1-目标"><a href="#3-1-目标" class="headerlink" title="3.1 目标"></a>3.1 目标</h3><p>基于 CMDB<br>资产数据提供自然语言问数，支持资产查询、配置查询和统计；也可作为上层<br>AIOps 根因分析 Agent 的资产查询能力。</p>
+<h3 id="3-2-问数-1-0：开源-DataAgent-业务化调优"><a href="#3-2-问数-1-0：开源-DataAgent-业务化调优" class="headerlink" title="3.2 问数 1.0：开源 DataAgent 业务化调优"></a>3.2 问数 1.0：开源 DataAgent 业务化调优</h3><p><strong>状态：</strong>曾实际业务化使用，后续未持续维护。 <strong>架构边界：</strong> -<br>基于阿里开源 DataAgent，沿用原有 Graph &#x2F; DAG 工作流编排调度。 - SSE<br>流式输出、会话管理、记忆加载等主要沿用原项目能力。 -<br>本人通读过项目并具备整体架构理解，但没有深入掌握其底层 Graph 调度、SSE<br>和记忆实现。 -<br>人工介入节点在业务改造中被移除；原计划在澄清不足时再考虑加入，后续未继续维护。<br><strong>个人实际工作：</strong> - 调整业务节点 Prompt。 - 接入运维业务知识库。 -<br>调整不同类型知识的使用方式。 - 对查询增强、表召回、SQL<br>生成等节点做业务化调优。 本质是基于既有框架进行节点级修改，不是自研<br>Agent Runtime。 <strong>表达：</strong>1.0 是固定 Graph &#x2F; DAG Workflow<br>的业务化改造经验。固定流程不天然落后，适合确定性高、流程稳定的任务；动态<br>Agent<br>适合需要根据中间结果调整路径的任务。后续结合开源学习再完善技术判断。</p>
+<h3 id="3-3-问数-2-0：内部-ADF-平台上的-MCP-场景建设"><a href="#3-3-问数-2-0：内部-ADF-平台上的-MCP-场景建设" class="headerlink" title="3.3 问数 2.0：内部 ADF 平台上的 MCP 场景建设"></a>3.3 问数 2.0：内部 ADF 平台上的 MCP 场景建设</h3><p><strong>状态：</strong>整体设计已完成；个人完成部分场景的 Java 接口开发和 MCP<br>接入，部分场景已上线且效果可用。 - 公司将 Agent 统一建设在内部 ADF<br>可编排平台。 - 平台提供 Agent<br>编排、Skill、MCP、知识库、子智能体等能力。 - 底层由平台团队基于<br>LangGraph 或类似框架实现 Agent &#x2F; ReAct &#x2F; Harness；本人未开发底层<br>Runtime。 - 本人参与 CMDB Agent 2.0 整体设计，主要开发 Java Controller<br>接口、封装 MCP、在平台配置调试。 - 2.0<br>业务思路是将可预先收敛的高频问数场景设计成接口，按 CMDB 领域划分 MCP，让<br>Agent 调用获取资产信息；也可作为上层根因定位 Agent 的子 Agent。<br>不可描述为本人自研 Harness &#x2F; ReAct Runtime 或完成整套重构。</p>
+<h3 id="3-4-个人-Agent-学习方向（原-3-0-设想）"><a href="#3-4-个人-Agent-学习方向（原-3-0-设想）" class="headerlink" title="3.4 个人 Agent 学习方向（原 3.0 设想）"></a>3.4 个人 Agent 学习方向（原 3.0 设想）</h3><p>最初考虑手搓问数 Agent，含 Java Session、Redis Context、Skill<br>注册、ReAct Loop、重试、熔断和多 Agent。现调整为先研究开源 Agent &#x2F;<br>Personal Agent<br>项目，通过运行、源码阅读、调试、修改和评测建立理解，再决定是否做聚焦<br>Demo。个人项目不能混同生产经历。</p>
+<h2 id="4-InfluxDB-服务化经历"><a href="#4-InfluxDB-服务化经历" class="headerlink" title="4. InfluxDB 服务化经历"></a>4. InfluxDB 服务化经历</h2><p>入职早期参与 InfluxDB 服务化和备份恢复探索，涉及 Cluster、Kubernetes<br>StatefulSet &#x2F; Pod &#x2F; Service、逻辑备份恢复、apiserver &#x2F; bakserver &#x2F; agent<br>集成、Go Agent、Docker、gRPC。曾关注 export &#x2F; import<br>的数据完整性、重新写入语义和 Shard<br>元数据。不是独立负责数据库内核或高可用架构，不作为简历重点。</p>
+<h1 id="第二部分：面试复盘"><a href="#第二部分：面试复盘" class="headerlink" title="第二部分：面试复盘"></a>第二部分：面试复盘</h1><h2 id="5-上一轮概况"><a href="#5-上一轮概况" class="headerlink" title="5. 上一轮概况"></a>5. 上一轮概况</h2><p>时间约<br>2026.09—10。公司包括易点云、科大讯飞、百度智能云、高思、长鑫存储、字节跳动、融通供应链、顺丰同城、领星、安克创新、拼多多、TPLink、蚂蚁网商银行等。实际通过一面的只有安克创新；长鑫的<br>Pass 是本人选择跳过，不计入通过。</p>
+<h2 id="6-高频技术问题"><a href="#6-高频技术问题" class="headerlink" title="6. 高频技术问题"></a>6. 高频技术问题</h2><ul>
+<li>Java：synchronized、volatile、CAS、AQS、ReentrantLock、ConcurrentHashMap、ThreadLocal、线程池、CompletableFuture、JMM。</li>
+<li>JVM：对象布局、类加载、GC、G1、Full GC &#x2F; OOM、jstat &#x2F; jstack &#x2F; jmap<br>&#x2F; MAT。</li>
+<li>MySQL：InnoDB、B+<br>树、联合索引、最左前缀、覆盖索引、回表、Explain、深分页、隔离级别、MVCC、Undo<br>&#x2F; Redo &#x2F; Binlog、行锁和间隙锁。</li>
+<li>Redis：数据结构、缓存问题、SET NX PX、Redisson、锁释放、TTL &#x2F;<br>watchdog、锁过期后的旧任务。</li>
+<li>Kafka：分区有序、消费者并发、Offset、Rebalance、ISR、ACK、可靠性、重复消费和消息堆积。</li>
+<li>Spring &#x2F; 微服务：IOC &#x2F; AOP、Bean 生命周期、事务失效、Gateway、Nacos<br>&#x2F; Eureka、负载均衡、RPC、Sentinel、限流熔断降级。</li>
+<li>算法：股票买卖贪心、排列组合、回溯、二叉树非递归遍历。</li>
+<li>Agent：AI Coding 与 Agent、Workflow 与动态<br>Agent、Harness、语义层、NL2SQL 评测、工具调用边界和可靠性。</li>
+</ul>
+<h2 id="7-典型问题复盘表"><a href="#7-典型问题复盘表" class="headerlink" title="7. 典型问题复盘表"></a>7. 典型问题复盘表</h2><hr>
+<p>  面试问题               原始回答的记录                 更好的回答思路                         后续强化方向</p>
+<hr>
+<p>  synchronized           能说明互斥，但底层机制不熟     从对象监视器、互斥语义和 JVM 实现展开  对象头、Monitor<br>  原理与锁升级                                                                                 </p>
+<p>  volatile               易混淆可见性与复合操作原子性   可见性、有序性，不保证 <code>count++</code>       JMM、happens-before<br>  是否保证原子性                                        原子性                                 </p>
+<p>  类加载过程             回答不系统                     加载、验证、准备、解析、初始化         类加载机制</p>
+<p>  线程池参数             主要凭经验，容量论证不足       结合 IO 特征、下游承载、队列、拒绝策略 ThreadPoolExecutor</p>
+<p>  Redis 锁               知道 Redisson，底层不完整      SET NX PX、唯一 token、原子解锁、续期  Redis Lock</p>
+<p>  锁过期但旧任务仍运行   解释不充分                     区分租期和任务生命周期，考虑           分布式锁<br>                                                        fencing、幂等和对账                    </p>
+<p>  Full GC 排查           能讲工具，证据链需更准确       现象、止血、取证、引用链、根因、验证   JVM、MAT</p>
+<p>  G1 选型                不清楚原系统选型依据           说明未参与选型，再解释 G1 目标与取舍   GC 收集器</p>
+<p>  联合索引设计           字段顺序解释不足               结合等值、范围、排序和查询模式         B+ 树、Explain</p>
+<p>  Kafka 消费顺序         消费者并发解释不足             分区内有序及同分区顺序处理             Kafka 消费语义</p>
+<p>  Agent 1.0 效果         能讲知识库、表召回和 SQL 调优  业务语义、Schema、Prompt、SQL          NL2SQL<br>                                                        安全、结果验证                         </p>
+<h2 id="为什么从-1-0-到-2-0-主要讲平台化和动态决策-比较场景变化、固定-Workflow-Agent-架构取舍-和动态工具调用"><a href="#为什么从-1-0-到-2-0-主要讲平台化和动态决策-比较场景变化、固定-Workflow-Agent-架构取舍-和动态工具调用" class="headerlink" title="  为什么从 1.0 到 2.0    主要讲平台化和动态决策         比较场景变化、固定 Workflow            Agent 架构取舍                                                        和动态工具调用                         "></a>  为什么从 1.0 到 2.0    主要讲平台化和动态决策         比较场景变化、固定 Workflow            Agent 架构取舍<br>                                                        和动态工具调用                         </h2><h2 id="8-能力诊断"><a href="#8-能力诊断" class="headerlink" title="8. 能力诊断"></a>8. 能力诊断</h2><p>优势：企业平台开发与运营、模块 Owner、并发任务方案评审、真实 Full GC<br>排查、Agent 业务化调优、MCP 场景接入、DNS 巡检生产落地、ToB 交付沟通。<br>短板：Java SE &#x2F; JUC、MySQL 底层、JVM<br>深层原理、算法现场编码；部分项目技术细节来自评审、AI<br>辅助理解或个人推演，需要核验；Agent Runtime &#x2F; Harness 非本人实现，纯 AI<br>岗位深挖时需如实说明。</p>
+<h1 id="第三部分：技术能力地图"><a href="#第三部分：技术能力地图" class="headerlink" title="第三部分：技术能力地图"></a>第三部分：技术能力地图</h1><h2 id="9-P0-Java-后端基础"><a href="#9-P0-Java-后端基础" class="headerlink" title="9. P0 Java 后端基础"></a>9. P0 Java 后端基础</h2><ul>
+<li>Java SE：集合、HashMap &#x2F; ConcurrentHashMap、String、equals &#x2F;<br>hashCode、泛型、反射、类加载、异常、设计模式。</li>
+<li>JUC：线程生命周期、synchronized、volatile、CAS、Atomic、AQS、ReentrantLock、ThreadLocal、线程池、CompletableFuture、JMM。</li>
+<li>JVM：内存区域、对象分配、GC Roots、可达性分析、Young GC &#x2F; Full<br>GC、G1、OOM、Heap Dump、MAT。</li>
+<li>MySQL：InnoDB、B+ 树、聚簇 &#x2F;<br>二级索引、联合索引、Explain、事务隔离、MVCC、Undo &#x2F; Redo &#x2F;<br>Binlog、行锁 &#x2F; 间隙锁。</li>
+<li>算法：数组、链表、栈队列、Hash、双指针、二分、排序、回溯、DFS &#x2F;<br>BFS、二叉树、贪心和动态规划基础。</li>
+</ul>
+<h2 id="10-P1-工程与分布式系统"><a href="#10-P1-工程与分布式系统" class="headerlink" title="10. P1 工程与分布式系统"></a>10. P1 工程与分布式系统</h2><p>Redis 数据结构、缓存、分布式锁；Kafka<br>消息可靠性、分区顺序、消费并发、重复消费；Spring 事务；Gateway &#x2F;<br>Nacos；限流熔断降级；幂等、任务状态机、最终一致性；MongoDB<br>索引和慢查询；Linux、网络和生产排障。</p>
+<h2 id="11-P2-Agent-AI-工程化"><a href="#11-P2-Agent-AI-工程化" class="headerlink" title="11. P2 Agent &#x2F; AI 工程化"></a>11. P2 Agent &#x2F; AI 工程化</h2><p>LLM Token &#x2F; 上下文窗口 &#x2F; 推理参数；Prompt 与 Context Engineering；RAG<br>检索和评测；NL2SQL 语义层、Schema Retrieval、SQL 安全；Workflow &#x2F;<br>Graph、Tool Calling、ReAct、Skill、MCP、Session &#x2F;<br>Context、Harness；超时、重试、状态持久化、权限、安全、可观测性和评测。</p>
+<h1 id="第四部分：优先级与风险清单"><a href="#第四部分：优先级与风险清单" class="headerlink" title="第四部分：优先级与风险清单"></a>第四部分：优先级与风险清单</h1><h2 id="12-面试主力项目"><a href="#12-面试主力项目" class="headerlink" title="12. 面试主力项目"></a>12. 面试主力项目</h2><hr>
+<p>  优先级            项目              目标                              事实边界</p>
+<hr>
+<p>  P0                防火墙策略优化    整体设计、锁、CAS、线程池、幂等、任务恢复   本人全盘设计与技术把握；与外包团队共同开发；本人全面掌握并验证实现</p>
+<p>  P0                CMDB Full GC      JVM 排障、MAT、对象引用、止血     优化未上线</p>
+<p>  P0                CMDB 读写链路     幂等、并发、数据一致性            真实实现待核验，部分为个人推演</p>
+<p>  P1                F5 &#x2F; DNS 自动化   业务流程、状态、回滚              统计口径待核实</p>
+<p>  P1                DNS 智能巡检      Agent + Skill + 告警语义映射      已上线，平台能力与个人贡献分开</p>
+<p>  P1                CMDB-Agent 1.0 &#x2F;  节点调优、知识库、MCP 接入        1.0 沿用开源；2.0 平台提供<br>                    2.0                                                 Runtime</p>
+<h2 id="P2-ToB-交付-环境适配、部署和问题闭环-不包装成架构研发"><a href="#P2-ToB-交付-环境适配、部署和问题闭环-不包装成架构研发" class="headerlink" title="  P2                ToB 交付          环境适配、部署和问题闭环          不包装成架构研发"></a>  P2                ToB 交付          环境适配、部署和问题闭环          不包装成架构研发</h2><h2 id="13-风险标记"><a href="#13-风险标记" class="headerlink" title="13. 风险标记"></a>13. 风险标记</h2><ul>
+<li>R1 防火墙优化：核心主项目；本人全盘负责整体方案设计与技术把握，与外包团队共同完成代码开发和实际落地；本人全面掌握实现代码、业务逻辑、技术亮点及功能边界，并完成相关验证。面试准确说明协作开发分工，不表述为独立完成全部编码。</li>
+<li>R2 Full GC：实际排查止血；优化未上线。</li>
+<li>R3 CMDB 读写：逐项核验真实代码，不将理想设计写成既有实现。</li>
+<li>R4 Agent 1.0：Graph &#x2F;<br>DAG、SSE、会话记忆主要沿用开源项目；个人工作聚焦节点调优和知识接入。</li>
+<li>R5 Agent 2.0：平台提供 Agent &#x2F; Harness；个人完成部分 Java 接口和 MCP<br>接入。</li>
+<li>R6 DNS 巡检：已上线；Skill 内容、个人代码贡献和生产规模仍需补充。</li>
+<li>R7 简历数字：3k+ 工单、80% 人工操作下降、4<br>倍效率提升需核实统计口径。</li>
+<li>R8 能力自评：基础补齐 60%—70% 是本人估计，需模拟面试验证。</li>
+</ul>
+<h2 id="14-下一步"><a href="#14-下一步" class="headerlink" title="14. 下一步"></a>14. 下一步</h2><ul>
+<li><input disabled="" type="checkbox"> 复核 CMDB 写入入口、调用链、元数据、upsert<br>和并发控制，形成”生产实现 &#x2F; 本人理解 &#x2F; 个人推演”对照。</li>
+<li><input disabled="" type="checkbox"> 保存 DNS 巡检 Skill、工具调用、参数、告警映射、报告和 OSS<br>流程资料。</li>
+<li><input disabled="" type="checkbox"> 核实 Agent 1.0 Prompt &#x2F; 知识库 &#x2F; 节点修改清单。</li>
+<li><input disabled="" type="checkbox"> 保存 Agent 2.0 已完成 MCP 接口、场景和上线记录。</li>
+<li><input disabled="" type="checkbox"> 完成防火墙策略优化的核心项目面试材料：整体设计、关键代码逻辑、并发与任务生命周期、验证过程、指标口径及协作开发分工。</li>
+<li><input disabled="" type="checkbox"> 整理 CMDB Full GC 故障的准确面试叙述。</li>
+<li><input disabled="" type="checkbox"> 系统补齐 Java &#x2F; JUC、JVM、MySQL，持续训练算法。</li>
+</ul>
+<h2 id="15-维护规范"><a href="#15-维护规范" class="headerlink" title="15. 维护规范"></a>15. 维护规范</h2><p>项目事实必须基于真实经历；标注本人开发、评审、系统原有能力、AI<br>辅助理解、个人推演或学习计划；明确上线、试运行、开发中、设计中和未上线；不重点研究的经历仍保留事实但不进入主力准备清单。</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="http://example.com/2026/12/07/01_%E9%A1%B9%E7%9B%AE%E4%BA%8B%E5%AE%9E%E3%80%81%E9%9D%A2%E8%AF%95%E5%A4%8D%E7%9B%98%E4%B8%8E%E6%8A%80%E6%9C%AF%E8%83%BD%E5%8A%9B/" data-id="cmxd9b2qr0001wgv56ya73m3p" data-title="" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -2852,7 +3204,7 @@
         
   
     <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/11/11/%E7%A4%BE%E6%8B%9B2026/">S 招 2026</a>
+      <a class="p-name article-title" href="/2026/11/11/%E7%A4%BE%E6%8B%9B2026/">社招 2026</a>
     </h1>
   
 
@@ -2920,7 +3272,7 @@ xxx</p>
 </li>
 </ul>
 <h2 id="talks"><a href="#talks" class="headerlink" title="talks"></a>talks</h2><ul>
-<li><p>自我介绍。<br>“面试官您好，我叫蔡枫，本科毕业于华南理工大学，目前有两年左右的后端开发经验。<br>我目前在美的是运维开发团队，主要有三个项目。<br>第一块是 MOPS 自动化运维平台，主要是把传统手工运维场景抽象成平台上的流程化、自动化能力，<strong>和代码实现</strong>。我核心落地了F5网络自动化能力，防火墙策略批量下发优化，以及 ToB 私有化交付。这个过程中，我积累比较多的是运维自动化场景下的后端方案设计以及功能落地，典型 IO 密集任务场景的调度优化，以及结合 AI Coding 迭代。<br>第二块是 CMDB 基础配置数据库，主要承接集团服务器和各类 IT 资产，围绕这些数据支持读、写、白屏化操作、自动化采集等能力。我目前是这个系统的负责人，主要负责业务方数据接入，稳定性治理，以及积累了比较多的线上问题排障经验。<br>最近我重点投入的是 CMDB-Agent 智能问数。它主要基于 CMDB 资产数据，让用户通过自然语言进行资产查询，降低运维门槛，同时作为子 Agent 为上层运维 AIOps 入口提供资产查询能力。1.0 主要基于开源 DataAgent，通过 Workflow 做场景定制化开发和效果调优；目前正在基于内部 Agent 平台推进 2.0 重构，利用平台提供的 Harness、Skill、MCP 等能力，从流程编排逐步向 ReAct 式 Agent Runtime 演进，实现工程化落地。<br>我的主要经历就是这三个方向。”</p>
+<li><p>自我介绍。<br>“面试官您好，我叫蔡枫，本科毕业于华南理工大学，目前有两年左右的后端开发经验。<br>我目前在美的是运维开发团队，主要有三个项目。<br>第一块是 MOPS 自动化运维平台，主要是把传统手工运维场景抽象成平台上的流程化、自动化能力，<strong>和代码实现</strong>。我核心落地了F5网络自动化能力，防火墙策略批量下发优化，以及 ToB 私有化交付。这个过程中，我积累比较多的是运维自动化场景下的后端方案设计以及功能落地，典型 IO 密集任务场景的调度优化，以及结合 AI Coding 迭代。<br>第二块是 CMDB 基础配置数据库，主要承接集团服务器和各类 IT 资产，围绕这些数据支持读、写、白屏化操作、自动化采集等能力。我目前是这个系统的负责人，主要负责业务方数据接入，稳定性治理，以及积累了比较多的线上问题排障经验。<br>最近我重点投入的是 CMDB-Agent 智能问数。它主要基于 CMDB 资产数据，让用户通过自然语言进行资产查询，降低运维门槛，同时作为子 Agent 为上层运维 AIOps 入口提供资产查询能力。1.0 主要基于开源 DataAgent，通过 Workflow 做场景定制化开发和效果调优；目前正在基于内部 Agent 平台推进 2.0 重构，利用平台提供的 Harness、Skill、MCP 等能力，从流程编排逐步向 ReAct 式 Agent Runtime 演进，实现工程化落地。<br>我的主要经历就是这三个方向。<br>…工作以外，我也在探索Agent应用到日常生活。。”</p>
 </li>
 <li><p>为什么跳槽？<br>“过去两年我主要负责内部两套核心底座平台 CMDB、MOPS 的开发与稳定性保障，积累了完整的需求落地、业务迭代和故障运维经验。<br>但当前工作更多偏向存量系统的需求迭代与运维支撑，一方面，感觉个人兴趣不在运维平台上面，另一方面，虽然把稳定性做得很好，但在公司的评价体系下，偏维护类的工作可能很难形成可以用于晋升的业务产出，长期下来我感觉到个人成长触到了天花板。<br>希望能够找一个新环境，参与<strong>具备业务深度、能够产生技术沉淀的场景</strong>，或者<strong>新兴技术落地 如 AI 应用工程化这类有挑战的场景</strong>，产出更有重量的技术成果，进一步把自己的技术深度往上推。我也十分年轻，有信心尝试不同的领域；持续学习，保持好奇。”</p>
 <ol>
@@ -4057,13 +4409,63 @@ waitTime&#x3D;0代表抢不到锁不会阻塞等待，直接返回结束本轮�
 </li>
 </ul>
 <h2 id="Java-SE"><a href="#Java-SE" class="headerlink" title="Java SE"></a>Java SE</h2><ul>
+<li><p>面向对象的三大特征 (中)</p>
+<ul>
+<li>封装<ul>
+<li>为了提高代码的安全性，隐藏对象的内部细节，封装将对象的内部状态（字段、属性）隐藏起来，并通过定义公共的方法（接口）来操作对象</li>
+<li>外部代码只需要知道如何使⽤这些⽅法而无需了解内部实现</li>
+</ul>
+</li>
+<li>继承<ul>
+<li>允许一个类（子类）继承另⼀个类（父类）的属性和⽅法的机制</li>
+<li>子类可以重用父类的代码，并且可以通过添加新的方法或修改（重写）已有的方法来扩展或改进功能</li>
+<li>提高了代码的可重用性和可扩展性</li>
+</ul>
+</li>
+<li>多态<ul>
+<li>多态是指相同的操作或方法可以在不同的对象上产生不同的行为，通过方法的重载和重写实现</li>
+<li>多态允许以一致的方式式处理不同类型的对象，提高了代码的灵活性</li>
+<li>？？？case？？hashmap</li>
+<li>说⼀说你对多态的理解 (中)<br>子类其实是⼀种特殊的父类，因此Java允许把⼀个子类对象直接<br>赋给⼀个父类引用变量，无须任何类型转换， 或者被称为向上转<br>型，向上转型由系统自动完成。<br>当把⼀个子类对象直接赋给父类引用变量时，例如 FatherObj<br>o &#x3D; new SonObj() , 这个 编译时类型是 FatherObj，而运行时<br>类型是 SonObj，当运行时调其方法时，其方法行为实际是子类<br>的行为, 也就是SonObj的行为.<br>这就可能出现：相同类型的变量、调用同一个方法时出现不同的<br>行为，这就是所谓的多态</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>类和对象<br>类: 像是一个抽象的设计图&#x2F;模板. 类往往保存一类事物的共性(属性),共有行为.<br>对象: 是通过这个设计图&#x2F;模板创造出来具体实例. 实例往往是共性个性化的表现.<br>面向对象: 将构成问题的事物，分解成若干个对象，建立对象的目的不是为了完成一个步骤，而是为了描述某个事物在解决问题过程中的行为。需要完成什么事情, 直接让某个对象来干即可.<br>面向过程: 直接将解决问题的步骤分析出来，然后用函数把步骤一步一步实现，然后再依次调用就可以了. </p>
+</li>
+<li><p>？？抽象类和接口的区别 (中)<br>抽象类和接口都不能直接实例化。如果要实例化，抽象类变量必须指向实现所有抽象方法的子类对象，接口变量必须指向实现所有接口方法的类对象。<br>抽象类要被子类继承，接口要被类实现。<br>接口只能做方法申明，抽象类中可以做方法申明，也可以做方法实现。<br>接口里定义的变量只能是公共的静态的常量，抽象类中的变量是普通变量。<br>抽象方法要被实现，所以不能是静态的，也不能是私有的抽象类是对事物的抽象，即对类抽象；接口是对行为抽象，即局部抽象。抽象类对整体形为进行抽象，包括形为和属性。接口只对行为进行抽象。<br>抽象类是多个子类的父类，定义了子类大概的共性的东西，是一种模板式设计；接口是一种行为规范，是一种辐射式设计。</p>
+</li>
+<li><p>静态变量和静态方法与非静态有什么区别? (中)</p>
+<ul>
+<li>静态变量和静态方法是与类本身关联的，而不是与类对象关联. 它们在内存中只存在一份，可以被类的所有实例共享.换句话说, 静态是属于类的, 是被类所有对象共享的.</li>
+<li>静态变量<br>  共享性：所有该类的实例共享同一个静态变量。如果一个实例修改了静态变量的值，其他实例也会看到这个更改。<br>  初始化：静态变量在类被加载时初始化，只会对其进行一次分配内存。<br>  访问方式：静态变量可以直接通过类名访问，也可以通过实例访问，但推荐使用类名访问。</li>
+<li>静态方法<br>  共享性：所有该类的实例共享同一个静态方法.<br>  访问方式：静态方法可以直接通过类名调用, 不需要创建对象.<br>  ？？访问静态成员：静态方法可以直接调用其他静态变量和静态方法，但不能直接访问非静态成员. 因为静态没有依赖具体对象.</li>
+</ul>
+</li>
+<li><p>final的作用 (中)</p>
+<ul>
+<li>被final修饰的类无法继承</li>
+<li>被final修饰的方法无法重写</li>
+<li>被final修饰的变量为常量, 无法重新赋值<ul>
+<li>final修饰基本类型变量, 无法修改</li>
+<li>final修饰引用类型, 这个引用无法指向其他对象, 也就是地址无法修改, 但是对象属性可修改.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>static final 修饰变量的作用？？</p>
+</li>
 <li><p>为什么用BigDecimal不用double&#x2F;double计算出现什么问题? (中)<br>double会出现精度丢失的问题，计算机无法精确地表示小数, 所以做浮点数计算时会出现精度丢失问题.<br>BigDecimal底层是用字符串存储数字, 运算也是用字符串做加减乘除计算的, 所以它能做到精确计算.一般牵扯到金钱等精确计算，都使用Decimal。</p>
 </li>
-<li><p>&#x3D;&#x3D; 和 equals() 的区别 (高)<br>&#x3D;&#x3D; 对于基本类型和引用类型的作用效果是不同的，对于基本数据类型来说，&#x3D;&#x3D; 比较的是值；对于引用数据类型来说，&#x3D;&#x3D; 比较的是对象的内存地址<br>equals() 方法存在两种使用情况。类没有重写 equals() 方法 ：通过equals()比较该类的两个对象时，等价于通过“&#x3D;&#x3D;”比较这两个对象，使用的默认是 Object类equals()方法。类重写了 equals() 方法 ：一般我们都重写 equals()方法来比较两个对象中的属性是否相等；若它们的属性相等，则返回 true(即，认为这两个对象相等)。<br>String 中的 equals 方法是被重写过的，因为 Object 的 equals 方法是比较的对象的内存地址，而 String 的 equals 方法比较的是对象的值。</p>
+<li><p>&#x3D;&#x3D; 和 equals() 的区别 (高)<br>&#x3D;&#x3D; 对于基本类型和引用类型的作用效果是不同的，对于基本数据类型来说，&#x3D;&#x3D; 比较的是值；对于引用数据类型来说，&#x3D;&#x3D; 比较的是对象的内存地址<br>equals() 方法存在两种使用情况。类没有重写 equals() 方法 ：通过equals()比较该类的两个对象时，等价于通过“&#x3D;&#x3D;”比较这两个对象，使用的默认是 Object类equals()方法。类重写了 equals() 方法 ：一般我们都重写 equals()方法来比较两个对象中的属性是否相等；若它们的属性相等，则返回 true(即，认为这两个对象相等)。<br>String 中的 equals 方法是被重写过的，因为 Object 的 equals 方法是比较的对象的内存地址，而 String 的 equals 方法比较的是对象（具体的字符串）的值。</p>
 </li>
-<li><p>String的不可变性 (中)<br>String类中包含一个数组, 储存数组的每一个字符: private final byte[] value;<br>final数组, 地址不能改变, 导致长度不能改变<br>private, 数组中的内容不能改变<br>每次对 String 类型进行改变的时候，都会生成一个新的 String 对象，然后将指针指向新的 String 对象。StringBuffer 或 StringBuilder 每次都会对 StringBuffer 或 StringBuilder 对象本身进行操作，而不是生成新的对象并改变对象引用。</p>
+<li><p>hashCode() 有什么用？ (高)<br>hashCode() 的作用是获取哈希值（？用什么算？地址值？对象值？）。这个哈希值的作用是确定该对象在哈希表中的索引位置 （可以快速找到所需要的对象）<br>Java用hashcode()和equals()判断是否为同一个对象：<br>如果两个对象的hashCode 值相等，那这两个对象不一定相等（哈希碰撞）。<br>如果两个对象的hashCode 值相等并且equals()方法也返回true，我们才认为这两个对象相等<br>如果两个对象的hashCode 值不相等，我们就可以直接认为这两个对象不相等。</p>
 </li>
-<li><p>String和StringBuffer和StringBuilder区别 (高)<br>String：字符串变量，private final修饰，不可变！<br>StringBuilder：字符串变量（线程不安全,可变） 没有使用final 和 private 关键字修饰<br>StringBuffer：字符串变量（线程安全,可变） 没有使用 final和 private 关键字修饰（StringBuilder是StringBuffer的简易版，更快！）<br>为什么StringBuffer是线程安全的？因为 StringBuffer 的很多修改字符串的方法都加了 synchronized 例如 public synchronized StringBuffer append(String str) {}，同一时刻只能有一个线程进入这个 synchronized 方法，因此多个线程并发修改同一个 StringBuffer 时能够保证操作的互斥性和数据一致性。</p>
+<li><p>？？重写equals为什么要重写hashcode? (高)<br>因为java判断两个对象是否是相等的, 需要先比较hashcode是否一致, 如果hashcode不一致那么就认为不相等.？？？<br>如果没有重写hashcode, 那么两个相等的对象由于hashcode不相等,就会被认为是不相等的. 但是按照重写的equals规则, 他们应该是相等的.<br>在集合中, 如set集合去重中就会出现, 两个相等的对象放到set中都可以存在的怪象. </p>
+</li>
+<li><p>String的不可变性 (中)<br>String类中包含一个数组, 储存数组的每一个字符: private final byte[] value;<br>final数组, 地址不能改变, 导致长度不能改变<br>private, 数组中的内容不能改变（？？没有提供内部方法改private变量）<br>每次对 String 类型进行改变的时候，都会生成一个新的 String 对象，然后将指针指向新的 String 对象。StringBuffer 或 StringBuilder 每次都会对 StringBuffer 或 StringBuilder 对象本身进行操作，而不是生成新的对象并改变对象引用。</p>
+</li>
+<li><p>String &#x2F; StringBuffer &#x2F; StringBuilder (高)<br>String：字符串变量，private final修饰，不可变！<br>StringBuilder：字符串变量（线程不安全,可变） 没有使用final 和 private 关键字修饰<br>StringBuffer：字符串变量（线程安全,可变） 没有使用 final和 private 关键字修饰（StringBuilder是StringBuffer的简易版，更快！）<br>为什么StringBuffer是线程安全的？因为 StringBuffer 的很多修改字符串的方法都加了 synchronized 例如 public synchronized StringBuffer append(String str) {}，同一时刻只能有一个线程进入这个 synchronized 方法，因此多个线程并发修改同一个 StringBuffer 时能够保证操作的互斥性和数据一致性。</p>
 </li>
 <li><p>HashMap (高)</p>
 <ul>
@@ -4096,21 +4498,6 @@ waitTime&#x3D;0代表抢不到锁不会阻塞等待，直接返回结束本轮�
 <li>JDK7中使用了分段锁，而JDK8中没有使用分段锁, 而是锁住链表或者红黑树的头结点.（锁的粒度更小） JDK 1.7 最大并发度是 Segment 的个数，默认是 16。JDK 1.8 最大并发度是数组的大小，并发度更大</li>
 <li>JDK7中使用了ReentrantLock，JDK8中没有使用ReentrantLock了，而使用了Synchronized</li>
 <li>JDK7中的扩容是每个Segment内部进行扩容，不会影响其他Segment，而JDK8中的扩容和HashMap的扩容类似，只不过支持了多线程扩容，并且保证了线程安全</li>
-</ol>
-</li>
-<li><p>面向对象的三大特征 (中)</p>
-<ul>
-<li>封装<br>  为了提高代码的安全性，隐藏对象的内部细节，封装将对象的内部状态（字段、属性）隐藏起来，并通过定义公共的方法（接口）来操作对象<br>  外部代码只需要知道如何使⽤这些⽅法而无需了解内部实现</li>
-<li>继承<br>  允许一个类（子类）继承另⼀个类（父类）的属性和⽅法的机制<br>  子类可以重用父类的代码，并且可以通过添加新的方法或修改（重写）已有的方法来扩展或改进功能<br>  提高了代码的可重用性和可扩展性</li>
-<li>多态<br>  多态是指相同的操作或方法法可以在不同的对象上产生不同的行为，通过方法的重载和重写实现<br>  多态允许以一致的方式式处理不同类型的对象，提高了代码的灵活性<br>  子类其实是⼀种特殊的父类，因此Java允许把⼀个子类对象直接赋给⼀个父类引用变量，无须任何类型转换， 或者被称为向上转型，向上转型由系统自动完成。当把⼀个子类对象直接赋给父类引用变量时，例如 FatherObj o &#x3D; new SonObj() , 这个 编译时类型是 FatherObj，而运行时类型是 SonObj，当运行时调其方法时，其方法行为实际是子类的行为, 也就是SonObj的行为.这就可能出现：相同类型的变量、调用同一个方法时出现不同的行为，这就是所谓的多态</li>
-</ul>
-</li>
-<li><p>面向对象和面向过程的区别 (中)<br>面向过程: 直接将解决问题的步骤分析出来，然后用函数把步骤一步一步实现，然后再依次调用就可以了. 面向过程思想偏向于我们做一件事的流程，首先做什么，其次做什么，最后做什么。<br>面向对象: 将构成问题的事物，分解成若干个对象，建立对象的目的不是为了完成一个步骤，而是为了描述某个事物在解决问题过程中的行为。 需要完成什么事情, 直接让某个对象来干即可. </p>
-</li>
-<li><p>方法的重载和重写有什么区别 (中)</p>
-<ol>
-<li>重载方法法的重载指的是在同⼀个类中，方法名相同但参数列表不同</li>
-<li>重写是在子类中重新定义⽗类中已有的方法，方法名和参数列表必须相同</li>
 </ol>
 </li>
 <li><p>反射的基本思想 (中) ？？</p>
@@ -6018,7 +6405,7 @@ waitTime&#x3D;0代表抢不到锁不会阻塞等待，直接返回结束本轮�
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/11/11/%E7%A4%BE%E6%8B%9B2026/" data-id="cmv5g186g000z0gv52afcczm3" data-title="S 招 2026" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/11/11/%E7%A4%BE%E6%8B%9B2026/" data-id="cmv5g186g000z0gv52afcczm3" data-title="社招 2026" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -6880,332 +7267,6 @@ waitTime&#x3D;0代表抢不到锁不会阻塞等待，直接返回结束本轮�
 
 
   
-    <article id="post-Docker_K8s" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2024/10/22/Docker_K8s/" class="article-date">
-  <time class="dt-published" datetime="2024-10-22T02:25:07.000Z" itemprop="datePublished">2024-10-22</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2024/10/22/Docker_K8s/">Kubernetes</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <h2 id="2023-07-31-10-25-07-Docker"><a href="#2023-07-31-10-25-07-Docker" class="headerlink" title="2023-07-31 10:25:07 Docker &#x2F;"></a>2023-07-31 10:25:07 Docker &#x2F;</h2><p>Docker 是一种开源平台，一种快速构建、运行和管理应用的工具。它使用容器化技术，使得应用程序及其依赖性可以打包到一个容器中，并在任何支持 Docker 的环境中运行。<br>1 <a target="_blank" rel="noopener" href="https://leo710aka.github.io/2022/03/05/VMware_SSH/"><strong>MobarXterm 通过 SSH 连接 linux虚拟机，操作虚拟机上的 Docker。</strong></a><br>2 Windows本地：通过wsl安装Linux发行版本，安装docker desktop(将自动在WSL中配置Docker环境，借助linux内核运行)<br><img src="https://github.com/leo710aka/bk/blob/main/docker.png?raw=true"></p>
-<h3 id="容器（Container）"><a href="#容器（Container）" class="headerlink" title="容器（Container）"></a><strong>容器（Container）</strong></h3><ul>
-<li>容器是一个轻量级的、可移植的、自包含的单元，包括应用程序和其所有依赖项。</li>
-<li>Docker 利用容器技术，将应用程序及其依赖项打包成一个容器，确保在不同环境中的一致性运行。</li>
-<li><strong>Docker 位于容器 和 服务器-操作系统&#x2F;硬件 之间，是运行容器的引擎。</strong></li>
-<li>隔离网络、文件、进程等环境。一个容器是一个沙盒隔离环境。</li>
-<li>相对于虚拟机技术，docker 启动更快、更清量。但容器共用宿主机的内存、CPU物理资源，多容器可能存在互相抢占资源的情况。   <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">docker run -d \                  <span class="comment"># 创建并运行一个容器，-d 是让容器在后台运行；同一个镜像可创建多个容器</span></span><br><span class="line">   --name mysgl \                <span class="comment"># 给容器起名字，必须唯一</span></span><br><span class="line">   -p 3306:3306 \                <span class="comment"># 设置 宿主机端口：容器端口 映射</span></span><br><span class="line">   -e TZ=Asia/Shanghai \         <span class="comment"># 设置环境变量</span></span><br><span class="line">   -e MYSQL_ROOT_PASSWORD=123 \  <span class="comment"># 指定运行的镜像名，一般为 [镜像名]:[镜像版本]</span></span><br><span class="line">   mysql</span><br><span class="line">docker ps                        <span class="comment"># 查看本地容器（运行中的）</span></span><br><span class="line">docker ps a                      <span class="comment"># 查看所有容器 (包括未运行)</span></span><br><span class="line">docker start &lt;容器ID&gt;          <span class="comment"># 启动容器</span></span><br><span class="line">docker stop  &lt;容器ID&gt;          <span class="comment"># 停止容器中的进程，容器未删除</span></span><br><span class="line">docker <span class="built_in">rm</span> &lt;容器ID&gt;             <span class="comment"># 删除容器</span></span><br><span class="line">docker inspect &lt;容器ID&gt;        <span class="comment"># 查看容器配置信息 </span></span><br><span class="line">docker <span class="built_in">log</span> &lt;容器ID&gt;            <span class="comment"># 查看容器日志 </span></span><br><span class="line">docker <span class="built_in">exec</span> -it &lt;容器ID&gt; bash  <span class="comment"># 进入容器内部，命令行模式（容器内部模拟出一个操作系统）</span></span><br><span class="line">容器打包成镜像: docker commit -a <span class="string">&quot;作者信息&quot;</span> -m <span class="string">&quot;log信息&quot;</span> &lt;容器ID&gt;&lt;目标镜像名称:tag版本&gt; </span><br><span class="line">拷贝文件到容器: docker <span class="built_in">cp</span> &lt;文件目录&gt; &lt;容器ID&gt;:&lt;目标目录&gt;</span><br><span class="line">拷贝容器文件到宿主机:docker <span class="built_in">cp</span> &lt;容器ID&gt;:&lt;文件目录&gt;&lt;宿主机目标目录&gt;</span><br><span class="line">更新容器设置:docker update &lt;容器ID&gt;&lt;相关设置&gt;</span><br></pre></td></tr></table></figure></li>
-</ul>
-<h3 id="镜像（Image）"><a href="#镜像（Image）" class="headerlink" title="镜像（Image）"></a><strong>镜像（Image）</strong></h3><ul>
-<li>镜像是一个只读的模板，包含运行应用程序所需的所有信息，包括代码、运行时、库、环境变量和配置文件。</li>
-<li><strong>容器是通过运行镜像创建的（像光盘），本地容器是真正运行的实例。镜像是容器的模板，是从容器打包来的，可以在不同操作系统，不同服务器之间传播。</strong></li>
-<li>   <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">docker images                                <span class="comment"># 查看本地镜像</span></span><br><span class="line">docker search &lt;名称关键字&gt;                     <span class="comment"># 搜索镜像仓库</span></span><br><span class="line">docker pull &lt;镜像名:tag版本&gt;                   <span class="comment"># 下载镜像</span></span><br><span class="line">docker push &lt;镜像名:tag版本&gt;                   <span class="comment"># 上传镜像</span></span><br><span class="line">docker rmi &lt;镜像名:tag版本&gt;                    <span class="comment"># 删除镜像</span></span><br><span class="line">docker save -o &lt;输出文件路径&gt;&lt;镜像名:tag版本&gt;    <span class="comment"># 打包本地镜像文件</span></span><br><span class="line">docker load -i &lt;加载文件路径                   <span class="comment"># 导入本地镜像文件</span></span><br></pre></td></tr></table></figure></li>
-</ul>
-<h3 id="仓库（Registry）"><a href="#仓库（Registry）" class="headerlink" title="仓库（Registry）"></a><strong>仓库（Registry）</strong></h3><ul>
-<li>仓库是存储和组织 Docker 镜像的地方。Docker Hub 是一个常见的公共仓库，你也可以搭建私有仓库。</li>
-<li>Docker 镜像可以从仓库中拉取，也可以推送到仓库。</li>
-</ul>
-<h3 id="沙箱"><a href="#沙箱" class="headerlink" title="沙箱"></a><strong>沙箱</strong></h3><ul>
-<li>沙箱是一种安全机制，用于隔离和限制程序或应用程序的运行环境，以防止其对系统或其他程序产生潜在的危害。沙箱技术旨在创建一个受控制的环境，使得运行在其中的代码无法直接影响到系统的其他部分。这种隔离有助于确保安全性、防止恶意软件传播，同时提供一定程度的控制和监控。</li>
-<li>容器化平台（如 Docker）使用沙箱技术来隔离容器中的应用程序，确保它们互相独立运行。</li>
-</ul>
-<h2 id="容器创建"><a href="#容器创建" class="headerlink" title="容器创建"></a><strong>容器创建</strong></h2><p>镜像结构：入口，层，基础镜像。分层的好处是可复用，，</p>
-<ul>
-<li>通过命令直接创建，需要完整镜像，几个G常有，稳定。</li>
-<li>通过<strong>dockerfile</strong>创建，不需要完整镜像，更灵活。<br>Dockerfile 是一个包含构建镜像步骤的文本文件，包含一个个的指令。通过编写 Dockerfile，你可以定义如何构建镜像，包括基础镜像、安装依赖、复制文件等步骤。</li>
-<li>使用 Docker 的基本步骤<ol>
-<li><strong>安装 Docker：</strong> 根据操作系统的不同，安装适合的 Docker 版本。</li>
-<li><strong>创建 Dockerfile：</strong> 编写包含应用程序构建步骤的 Dockerfile。</li>
-<li><strong>构建镜像：</strong> 在包含 Dockerfile 的目录中运行 <code>docker build</code> 命令构建镜像。（如java项目还需要jar包）</li>
-<li><strong>运行容器：</strong> 使用 <code>docker run</code> 命令基于构建的镜像创建和运行容器。</li>
-<li><strong>发布镜像：</strong> 将构建的镜像推送到 Docker 仓库，以便其他人可以拉取使用。</li>
-</ol>
-</li>
-</ul>
-<h3 id="数据卷"><a href="#数据卷" class="headerlink" title="数据卷"></a>数据卷</h3><ul>
-<li>数据卷(volume)是一个虚拟目录，是容器内目录与宿主机目录之间映射的桥梁（两边文件同时修改）。<br>（容器一般只包括支持运行的最少文件，一般无vi或其他编辑器，所以无法进入容器直接对容器中的文件进行修改）</li>
-<li>如何挂载数据卷？在创建容器时，利用-v 数据卷名:容器内目录完成挂载。创建时如果发现挂载的数据卷不存在，会自动创建。<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">docker volumels        <span class="comment"># 查看数据卷</span></span><br><span class="line">docker volume <span class="built_in">rm</span>       <span class="comment"># 删除数据卷</span></span><br><span class="line">docker volume inspect  <span class="comment"># 查看数据卷详情</span></span><br><span class="line">docker volume prune    <span class="comment"># 删除未使用的数据卷</span></span><br></pre></td></tr></table></figure></li>
-</ul>
-<h3 id="容器编排-Orchestration-：运维人员"><a href="#容器编排-Orchestration-：运维人员" class="headerlink" title="容器编排(Orchestration)：运维人员"></a>容器编排(Orchestration)：运维人员</h3><p>容器编排是指在生产环境中管理和协调多个容器的过程。Docker 提供了 Docker Compose 工具，用于定义和运行多容器的应用。</p>
-<hr>
-
-<h1 id="Kubernetes"><a href="#Kubernetes" class="headerlink" title="Kubernetes"></a>Kubernetes</h1><h2 id="什么是Kubernetes"><a href="#什么是Kubernetes" class="headerlink" title="什么是Kubernetes"></a>什么是<a target="_blank" rel="noopener" href="https://kubernetes.io/">Kubernetes</a></h2><p><a target="_blank" rel="noopener" href="https://kubernetes.io/">Kubernetes</a>是一个开源的容器编排引擎，可以用来管理容器化的应用，包括容器的自动化的部署、扩容、缩容、升级、回滚等等；<br>它是Google在2014年开源的一个项目，它的前身是Google内部的Borg系统。</p>
-<p>在<a target="_blank" rel="noopener" href="https://kubernetes.io/">Kubernetes</a>出现之前，我们一般都是使用Docker来管理容器化的应用，但是Docker只是一个单机的容器管理工具，它只能管理单个节点上的容器，当我们的应用程序需要运行在多个节点上的时候，就需要使用一些其他的工具来管理这些节点，比如Docker Swarm、Mesos、<a target="_blank" rel="noopener" href="https://kubernetes.io/">Kubernetes</a>等等；<br>这些工具都是容器编排引擎，它们可以用来管理多个节点上的容器，但是它们之间也有一些区别，比如Docker Swarm是Docker官方提供的一个容器编排引擎，它的功能比较简单，适合于一些小型的、简单的场景，而Mesos和<a target="_blank" rel="noopener" href="https://kubernetes.io/">Kubernetes</a>则是比较复杂的容器编排引擎；<br>Mesos是Apache基金会的一个开源项目，而<a target="_blank" rel="noopener" href="https://kubernetes.io/">Kubernetes</a>是Google在2014年开源的，目前已经成为了CNCF（Cloud Native Computing Foundation）的一个顶级项目，基本上已经成为了容器编排引擎的事实标准了。</p>
-<h2 id="Kubernetes-资源对象"><a href="#Kubernetes-资源对象" class="headerlink" title="Kubernetes 资源对象"></a>Kubernetes 资源对象</h2><img src="https://pic1.zhimg.com/80/v2-ec15257b9a678f4ebe90217363e75d4a_720w.webp" width="450" height="300" alt="">
-
-<p><strong>Node</strong>：k8s集群节点，可以是物理机&#x2F;虚拟机<br><strong>Pod</strong>：k8s最小调度单元，容器(运行app&#x2F;数据库&#x2F;..镜像)的抽象，可以是一&#x2F;多个容器的组合，但除非高度耦合，一个pod只运行一个容器<br><strong>Service</strong>：将一组pod封装成一个服务并且提供统一访问入口（解决了一组数据库pod中一个重建后ip变化的问题，类似于“服务发现”）<br>Ingress：为了对外提供服务，将外部请求路由转发到内部集群的service上</p>
-<div style="display: flex; justify-content: space-around;">
-  <img src="https://pica.zhimg.com/80/v2-8873f2af01c411f2c5f3ccac77d4c1fe_720w.webp" width="450" height="300" alt="">
-  <img src="https://pica.zhimg.com/80/v2-8873f2af01c411f2c5f3ccac77d4c1fe_720w.webp" width="450" height="300" alt="">
-</div>
-
-<p>ConfigMap：封装配置信息<br>Secret：封装敏感信息<br>其他安全机制：网络安全，访问控制，身份认证<br>Volumn：将数据挂在到本地磁盘或远程存储上，实现持久化存储</p>
-<div style="display: flex; justify-content: space-around;">
-  <img src="https://pic2.zhimg.com/80/v2-f094c3d4626cee6e8ce4c3ada729b6dd_720w.webp" width="450" height="300" alt="">
-  <img src="https://picx.zhimg.com/80/v2-97c6a4bf8b42a2fa3cf017d0c1392a53_720w.webp" width="450" height="300" alt="">
-</div>
-
-<p><strong>Deployment</strong>：部署无状态应用程序，将一&#x2F;多个Pod组合到一起；冗余备份，相当于对Pod的抽象；具有副本控制、滚动更新、自动扩缩容等功能，实现应用程序的高可用<br><strong>Statefulset</strong>：部署有状态应用程序，如DB、MQ、缓存以及保留会话状态的应用程序</p>
-<h2 id="Kubernetes-架构"><a href="#Kubernetes-架构" class="headerlink" title="Kubernetes 架构"></a>Kubernetes 架构</h2><img src="https://pic4.zhimg.com/80/v2-1168bb8f95b88b76ef8678c25f27a007_720w.webp" width="750" height="300" alt="">
-
-<p>分为Master和Worker节点<br>apiserver：位于master节点上，是k8s集群的API接口；交互方式包括 <code>kubectl</code> 命令行、Dashboard界面或API接口</p>
-<h2 id="k8s-存储"><a href="#k8s-存储" class="headerlink" title="k8s 存储"></a>k8s 存储</h2><p>pv<br>pvc<br>lvm</p>
-<h2 id="k8s-调度"><a href="#k8s-调度" class="headerlink" title="k8s 调度"></a>k8s 调度</h2><p>service<br>ingress</p>
-<p>集群间dns<br>外部访问</p>
-<h2 id="kubectl常用命令"><a href="#kubectl常用命令" class="headerlink" title="kubectl常用命令"></a>kubectl常用命令</h2><h3 id="6-1-基础使用"><a href="#6-1-基础使用" class="headerlink" title="6.1 基础使用"></a>6.1 基础使用</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看帮助</span></span><br><span class="line">kubectl --<span class="built_in">help</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看API版本</span></span><br><span class="line">kubectl api-versions</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看集群信息</span></span><br><span class="line">kubectl cluster-info</span><br></pre></td></tr></table></figure>
-
-<h3 id="6-2-资源的创建和运行"><a href="#6-2-资源的创建和运行" class="headerlink" title="6.2 资源的创建和运行"></a>6.2 资源的创建和运行</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 创建并运行一个指定的镜像</span></span><br><span class="line">kubectl run NAME --image=image [params...]</span><br><span class="line"><span class="comment"># e.g. 创建并运行一个名字为nginx的Pod</span></span><br><span class="line">kubectl run nginx --image=nginx</span><br><span class="line"></span><br><span class="line"><span class="comment"># 根据YAML配置文件或者标准输入创建资源</span></span><br><span class="line">kubectl create RESOURCE</span><br><span class="line"><span class="comment"># e.g.</span></span><br><span class="line"><span class="comment"># 根据nginx.yaml配置文件创建资源</span></span><br><span class="line">kubectl create -f nginx.yaml</span><br><span class="line"><span class="comment"># 根据URL创建资源</span></span><br><span class="line">kubectl create -f https://k8s.io/examples/application/deployment.yaml</span><br><span class="line"><span class="comment"># 根据目录下的所有配置文件创建资源</span></span><br><span class="line">kubectl create -f ./dir</span><br><span class="line"></span><br><span class="line"><span class="comment"># 通过文件名或标准输入配置资源</span></span><br><span class="line">kubectl apply -f (-k DIRECTORY | -f FILENAME | stdin)</span><br><span class="line"><span class="comment"># e.g.</span></span><br><span class="line"><span class="comment"># 根据nginx.yaml配置文件创建资源</span></span><br><span class="line">kubectl apply -f nginx.yaml</span><br></pre></td></tr></table></figure>
-
-<h3 id="6-3-查看资源信息"><a href="#6-3-查看资源信息" class="headerlink" title="6.3 查看资源信息"></a>6.3 查看资源信息</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看集群中某一类型的资源</span></span><br><span class="line">kubectl get RESOURCE</span><br><span class="line"><span class="comment"># 其中，RESOURCE可以是以下类型：</span></span><br><span class="line">kubectl get pods / po         <span class="comment"># 查看Pod</span></span><br><span class="line">kubectl get svc               <span class="comment"># 查看Service</span></span><br><span class="line">kubectl get deploy            <span class="comment"># 查看Deployment</span></span><br><span class="line">kubectl get rs                <span class="comment"># 查看ReplicaSet</span></span><br><span class="line">kubectl get cm                <span class="comment"># 查看ConfigMap</span></span><br><span class="line">kubectl get secret            <span class="comment"># 查看Secret</span></span><br><span class="line">kubectl get ing               <span class="comment"># 查看Ingress</span></span><br><span class="line">kubectl get pv                <span class="comment"># 查看PersistentVolume</span></span><br><span class="line">kubectl get pvc               <span class="comment"># 查看PersistentVolumeClaim</span></span><br><span class="line">kubectl get ns                <span class="comment"># 查看Namespace</span></span><br><span class="line">kubectl get node              <span class="comment"># 查看Node</span></span><br><span class="line">kubectl get all               <span class="comment"># 查看所有资源</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 后面还可以加上 -o wide 参数来查看更多信息</span></span><br><span class="line">kubectl get pods -o wide</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看某一类型资源的详细信息</span></span><br><span class="line">kubectl describe RESOURCE NAME</span><br><span class="line"><span class="comment"># e.g. 查看名字为nginx的Pod的详细信息</span></span><br><span class="line">kubectl describe pod nginx</span><br></pre></td></tr></table></figure>
-
-<h3 id="6-4-资源的修改、删除和清理"><a href="#6-4-资源的修改、删除和清理" class="headerlink" title="6.4 资源的修改、删除和清理"></a>6.4 资源的修改、删除和清理</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 更新某个资源的标签</span></span><br><span class="line">kubectl label RESOURCE NAME KEY_1=VALUE_1 ... KEY_N=VALUE_N</span><br><span class="line"><span class="comment"># e.g. 更新名字为nginx的Pod的标签</span></span><br><span class="line">kubectl label pod nginx app=nginx</span><br><span class="line"></span><br><span class="line"><span class="comment"># 删除某个资源</span></span><br><span class="line">kubectl delete RESOURCE NAME</span><br><span class="line"><span class="comment"># e.g. 删除名字为nginx的Pod</span></span><br><span class="line">kubectl delete pod nginx</span><br><span class="line"></span><br><span class="line"><span class="comment"># 删除某个资源的所有实例</span></span><br><span class="line">kubectl delete RESOURCE --all</span><br><span class="line"><span class="comment"># e.g. 删除所有Pod</span></span><br><span class="line">kubectl delete pod --all</span><br><span class="line"></span><br><span class="line"><span class="comment"># 根据YAML配置文件删除资源</span></span><br><span class="line">kubectl delete -f FILENAME</span><br><span class="line"><span class="comment"># e.g. 根据nginx.yaml配置文件删除资源</span></span><br><span class="line">kubectl delete -f nginx.yaml</span><br><span class="line"></span><br><span class="line"><span class="comment"># 设置某个资源的副本数</span></span><br><span class="line">kubectl scale --replicas=COUNT RESOURCE NAME</span><br><span class="line"><span class="comment"># e.g. 设置名字为nginx的Deployment的副本数为3</span></span><br><span class="line">kubectl scale --replicas=3 deployment/nginx</span><br><span class="line"></span><br><span class="line"><span class="comment"># 根据配置文件或者标准输入替换某个资源</span></span><br><span class="line">kubectl replace -f FILENAME</span><br><span class="line"><span class="comment"># e.g. 根据nginx.yaml配置文件替换名字为nginx的Deployment</span></span><br><span class="line">kubectl replace -f nginx.yaml</span><br></pre></td></tr></table></figure>
-
-<h3 id="6-5-调试和交互"><a href="#6-5-调试和交互" class="headerlink" title="6.5 调试和交互"></a>6.5 调试和交互</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 进入某个Pod的容器中</span></span><br><span class="line">kubectl <span class="built_in">exec</span> [-it] POD [-c CONTAINER] -- COMMAND [args...]</span><br><span class="line"><span class="comment"># e.g. 进入名字为nginx的Pod的容器中，并执行/bin/bash命令</span></span><br><span class="line">kubectl <span class="built_in">exec</span> -it nginx -- /bin/bash</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看某个Pod的日志</span></span><br><span class="line">kubectl logs [-f] [-p] [-c CONTAINER] POD [-n NAMESPACE]</span><br><span class="line"><span class="comment"># e.g. 查看名字为nginx的Pod的日志</span></span><br><span class="line">kubectl logs nginx</span><br><span class="line"></span><br><span class="line"><span class="comment"># 将某个Pod的端口转发到本地</span></span><br><span class="line">kubectl port-forward POD [LOCAL_PORT:]REMOTE_PORT [...[LOCAL_PORT_N:]REMOTE_PORT_N]</span><br><span class="line"><span class="comment"># e.g. 将名字为nginx的Pod的80端口转发到本地的8080端口</span></span><br><span class="line">kubectl port-forward nginx 8080:80</span><br><span class="line"></span><br><span class="line"><span class="comment"># 连接到现有的某个Pod（将某个Pod的标准输入输出转发到本地）</span></span><br><span class="line">kubectl attach POD -c CONTAINER</span><br><span class="line"><span class="comment"># e.g. 将名字为nginx的Pod的标准输入输出转发到本地</span></span><br><span class="line">kubectl attach nginx</span><br><span class="line"></span><br><span class="line"><span class="comment"># 运行某个Pod的命令</span></span><br><span class="line">kubectl run NAME --image=image -- COMMAND [args...]</span><br><span class="line"><span class="comment"># e.g. 运行名字为nginx的Pod</span></span><br><span class="line">kubectl run nginx --image=nginx -- /bin/bash</span><br><span class="line"></span><br></pre></td></tr></table></figure>
-
-<h2 id="7-Portainer的安装和使用"><a href="#7-Portainer的安装和使用" class="headerlink" title="7. Portainer的安装和使用"></a>7. Portainer的安装和使用</h2><p><a target="_blank" rel="noopener" href="https://www.portainer.io/">Portainer</a> 是一个轻量级的容器管理工具，可以用来管理Docker和Kubernetes，它提供了一个Web界面来方便我们管理容器<br>官方网址: <a target="_blank" rel="noopener" href="https://www.portainer.io/">https://www.portainer.io/</a></p>
-<h2 id="8-Helm的安装和使用"><a href="#8-Helm的安装和使用" class="headerlink" title="8. Helm的安装和使用"></a>8. Helm的安装和使用</h2><p><a target="_blank" rel="noopener" href="https://helm.sh/">Helm</a> 是一个Kubernetes的包管理工具，可以用来管理Kubernetes的应用，它提供了一个命令行工具来方便我们管理Kubernetes的应用<br>官方网址: <a target="_blank" rel="noopener" href="https://helm.sh/">https://helm.sh/</a></p>
-<h2 id="集群存储"><a href="#集群存储" class="headerlink" title="集群存储"></a>集群存储</h2><p><a target="_blank" rel="noopener" href="https://kubernetes.io/zh-cn/docs/concepts/storage/persistent-volumes/">https://kubernetes.io/zh-cn/docs/concepts/storage/persistent-volumes/</a></p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2024/10/22/Docker_K8s/" data-id="cmv5g186000010gv5cwfqha60" data-title="Kubernetes" class="article-share-link"><span class="fa fa-share">Share</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-InfluxDB" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2024/09/22/InfluxDB/" class="article-date">
-  <time class="dt-published" datetime="2024-09-22T05:34:33.000Z" itemprop="datePublished">2024-09-22</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2024/09/22/InfluxDB/">InfluxDB</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <!-- # InfluxDB | DBAdvanced -->
-
-<p><strong>InfluxDB</strong> 是一个由InfluxData开发的开源时序型数据库，专注于海量时序数据的高性能读、高性能写、高效存储与实时分析等；<br>在DB-Engines Ranking时序型数据库排行榜上排名第一，广泛应用于DevOps监控、IoT监控、实时分析等场景。<br><a target="_blank" rel="noopener" href="https://jasper-zhang1.gitbooks.io/influxdb/content/Introduction/getting_start.html">https://jasper-zhang1.gitbooks.io/influxdb/content/Introduction/getting_start.html</a></p>
-<p><em><strong>influxdb-cluster</strong></em> 是InfluxDB的集群版本，InfluxDB Enterprise 的开源替代方案，设计用于大规模数据存储和高可用性需求。<br>可以实现数据的分片和复制，从而提高系统的可用性和扩展性。数据安全。operator缺失<br><a target="_blank" rel="noopener" href="https://github.com/chengshiwen/influxdb-cluster/wiki">https://github.com/chengshiwen/influxdb-cluster/wiki</a></p>
-<h3 id="集群体系结构"><a href="#集群体系结构" class="headerlink" title="集群体系结构"></a>集群体系结构</h3><p>InfluxDB Enterprise由两组软件进程组成： Data 数据节点 和 Meta 元节点。集群内的通信是这样的：</p>
-<div style="display: flex; justify-content: space-around;">
-  <img src="https://pic3.zhimg.com/80/v2-6685cdf3df810ad3e5ae44d4e1a9df22_720w.webp" width="450" height="300" alt="">
-  <img src="https://pic4.zhimg.com/80/v2-abb99833337f84b3850e0f6484f013ef_720w.webp" width="450" height="300" alt="">
-</div>
-
-<p>influxdb使用的默认端口号为分别为用于meta集群内部服务的8091端口，meta节点通信的8089端口，data集群内部服务的8088端口，以及data节点对外提供http服务的8086端</p>
-<ul>
-<li>Meta 节点通过 TCP 协议和 Raft 共识协议相互通信，默认都使用端口 8089，此端口必须在 Meta 节点之间是可访问的。默认 Meta 节点还将公开绑定到端口 8091 的 HTTP API，influxd-ctl 命令使用该 API。</li>
-<li>Data 节点通过绑定到端口 8088 的 TCP 协议相互通信。Data 节点通过绑定到 8091 的 HTTP API 与 Meta 节点通信。这些端口必须在 Meta 节点和 Data 节点之间是可访问的。</li>
-<li>在集群内，所有 Meta 节点都必须与所有其它 Meta 节点通信。所有 Data 节点必须与所有其它 Data 节点和所有 Meta 节点通信。</li>
-</ul>
-<h2 id="Where-data-lives"><a href="#Where-data-lives" class="headerlink" title="Where data lives"></a>Where data lives</h2><p>InfluxDB 集群中，一个节点要么是专门用于存储和查询时间序列数据的数据节点，要么是专门用于存储集群元数据的元节点。数据节点负责存储实际的数据和处理查询请求，而元节点则负责管理集群的元数据，包括节点信息、数据库和保留策略等。</p>
-<h3 id="Meta"><a href="#Meta" class="headerlink" title="Meta"></a>Meta</h3><p>元节点保存以下所有元数据：</p>
-<ul>
-<li>集群中的所有节点及其角色</li>
-<li>集群中存在的所有数据库和保留策略</li>
-<li>所有分片和分片组，以及它们存在于哪些节点上</li>
-<li>集群用户及其权限</li>
-<li>所有连续查询</li>
-</ul>
-<p>元节点将这些数据保存在磁盘上的Raft数据库中，由BoltDB提供支持。默认情况下，Raft数据库是&#x2F;var&#x2F;lib&#x2F;influxdb&#x2F;meta&#x2F;raft.db。<br>注意：Meta节点需要&#x2F; Meta目录。</p>
-<ul>
-<li><strong><code>influxd-meta</code> 元数据服务</strong><figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 配置文件示例（meta节点）</span></span><br><span class="line">[<span class="string">meta</span>]</span><br><span class="line">  <span class="string">dir</span> <span class="string">=</span> <span class="string">&quot;/var/lib/influxdb/meta&quot;</span>  <span class="comment"># 元数据存储路径 </span></span><br><span class="line">  <span class="string">bind-address</span> <span class="string">=</span> <span class="string">&quot;:8089&quot;</span>          <span class="comment"># Raft协议通信端口</span></span><br><span class="line">  <span class="string">http-bind-address</span> <span class="string">=</span> <span class="string">&quot;:8091&quot;</span>     <span class="comment"># 管理API端口 </span></span><br></pre></td></tr></table></figure></li>
-<li><strong><code>influxd-ctl</code> 集群管理</strong><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看分片分布</span></span><br><span class="line">kubectl <span class="built_in">exec</span> influxdb-meta-0 -- influxd-ctl show-shards </span><br><span class="line"><span class="comment"># 强制同步分片到新节点</span></span><br><span class="line">kubectl <span class="built_in">exec</span> influxdb-meta-0 -- influxd-ctl copy-shard 3 influxdb-data-0:8088 </span><br><span class="line"><span class="comment"># 节点维护操作</span></span><br><span class="line">influxd-ctl remove-data influxdb-data-0:8088  <span class="comment"># 下线节点 </span></span><br><span class="line"><span class="comment"># 检查Meta节点Raft状态</span></span><br><span class="line">kubectl <span class="built_in">exec</span> influxdb-meta-0 -- influxd-ctl raft-state </span><br></pre></td></tr></table></figure></li>
-</ul>
-<h3 id="Data"><a href="#Data" class="headerlink" title="Data"></a>Data</h3><p>数据节点保存所有原始时间序列数据和元数据，包括：</p>
-<ul>
-<li>measurements</li>
-<li>tag keys and values</li>
-<li>field keys and values</li>
-</ul>
-<p>在磁盘上，数据总是按照<database>&#x2F;<retention_policy>&#x2F;<shard_id>组织。默认父目录为&#x2F;var&#x2F;lib&#x2F;influxdb&#x2F;data。注意：数据节点需要&#x2F;var&#x2F;lib&#x2F;influxdb&#x2F;的所有四个子目录，包括&#x2F;meta(specifically, the clients.json file)、&#x2F;data、&#x2F;wal和&#x2F;hh。</p>
-<ul>
-<li><strong><code>influx</code> CLI工具</strong><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 进入容器执行CLI</span></span><br><span class="line">kubectl <span class="built_in">exec</span> -it influxdb-data-0 -n influxdb -- influx -username admin -password <span class="string">&#x27;xxx&#x27;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 常用命令</span></span><br><span class="line">SHOW DATABASES;        <span class="comment"># 显示所有数据库 </span></span><br><span class="line">SELECT * FROM cpu;     <span class="comment"># 查询数据</span></span><br><span class="line">CREATE RETENTION POLICY <span class="string">&quot;1d&quot;</span> ON db3 DURATION 1d REPLICATION 2;  <span class="comment"># 创建保留策略 </span></span><br></pre></td></tr></table></figure></li>
-<li><strong><code>influxd</code> 数据节点服务</strong><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看运行状态</span></span><br><span class="line">kubectl <span class="built_in">exec</span> influxdb-data-0 -- ps aux | grep influxd</span><br><span class="line"></span><br><span class="line"><span class="comment"># 关键参数</span></span><br><span class="line">-data-dir /var/lib/influxdb/data   <span class="comment"># 数据存储目录 </span></span><br><span class="line">-wal-dir /var/lib/influxdb/wal     <span class="comment"># WAL日志目录</span></span><br></pre></td></tr></table></figure></li>
-<li><strong><code>influx_inspect</code> 数据工具</strong><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 导出TSM文件（需进入容器）</span></span><br><span class="line">kubectl <span class="built_in">exec</span> -it influxdb-data-0 -- influx_inspect <span class="built_in">export</span> \</span><br><span class="line">  -datadir /var/lib/influxdb/data \</span><br><span class="line">  -waldir /var/lib/influxdb/wal \</span><br><span class="line">  -out backup.gz -compress </span><br><span class="line"></span><br><span class="line"><span class="comment"># 验证数据完整性</span></span><br><span class="line">influx_inspect verify -<span class="built_in">dir</span> /var/lib/influxdb/data/db3 </span><br></pre></td></tr></table></figure></li>
-</ul>
-<h4 id="Data-与-Meta节点交互机制"><a href="#Data-与-Meta节点交互机制" class="headerlink" title="Data 与 Meta节点交互机制"></a>Data 与 Meta节点交互机制</h4><ol>
-<li><p>通信协议</p>
-<table>
-<thead>
-<tr>
-<th>组件</th>
-<th>端口</th>
-<th>用途</th>
-<th>协议</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Meta节点间</td>
-<td>8089</td>
-<td>Raft协议同步元数据</td>
-<td>TCP</td>
-</tr>
-<tr>
-<td>Data节点间</td>
-<td>8088</td>
-<td>分片数据复制</td>
-<td>TCP</td>
-</tr>
-<tr>
-<td>Data→Meta节点</td>
-<td>8091</td>
-<td>注册节点&#x2F;获取分片元信息</td>
-<td>HTTP</td>
-</tr>
-</tbody></table>
-</li>
-<li><p>核心交互场景<br><strong>节点注册</strong>  ：   Data节点启动时通过HTTP API向Meta节点注册（<code>POST /data</code>）<br><strong>分片分配</strong>  ：   Meta节点根据<code>replication-factor</code>策略分配分片到Data节点<br><strong>写入协调</strong>  ：   客户端写入数据时，由Meta节点确定目标分片所在Data节点<br><strong>故障转移</strong>  ：   Meta节点检测Data节点离线后，自动通过Hinted Handoff机制转移副本</p>
-</li>
-</ol>
-<p>一个集群至少要有三个独立的元节点才能允许一个节点的丢失，如果要容忍n个节点的丢失则需要2n+1个元节点。集群的元节点的数目应该为奇数。不要是偶数元节点，因为这样在特定的配置下会导致故障。<br>一个集群运行只有一个数据节点，但这样数据就没有冗余了。这里的冗余通过写数据的RP中的副本个数来设置。一个集群在丢失n-1个数据节点后仍然能返回完整的数据，其中n是副本个数。为了在集群内实现最佳数据分配，我们建议数据节点的个数为偶数。</p>
-<h3 id="术语-Glossary"><a href="#术语-Glossary" class="headerlink" title="术语 &#x2F; Glossary"></a>术语 &#x2F; Glossary</h3><ul>
-<li>measurement：描述了存在关联field中的数据的意义，measurement是字符串。作为tag，fields和time列的容器。相当于MySQL的table，关系&#x2F;表的意思。单个measurement可以有不同的retention policy（即 一个measurement 中的不同 tag set 可以有不同的 retention policy，构成多组 series）</li>
-<li>Continuous Query (CQ)是在数据库内部自动周期性跑着的一个InfluxQL的查询，CQs需要在SELECT语句中使用一个函数，并且一定包括一个GROUP BY time()语句。</li>
-<li>Retention Policy (RP)是InfluxDB数据结构的一部分，描述了InfluxDB保存数据的长短，数据存在集群里面的副本数，以及shard group的时间范围。RPs在每个database里面是唯一的，？连同measurement和tag set定义一个series。当创建一个database时，InfluxDB会自动创建一个叫做autogen的retention policy，其duration为永远，replication factor为1，shard group的duration设为七天。<ul>
-<li>duration：决定InfluxDB中数据保留多长时间。在duration之前的数据会自动从database中删除掉。</li>
-<li>replication factor：决定在集群模式下数据的副本的个数。InfluxDB在N个数据节点上复制数据，其中N就是replication factor。</li>
-<li>shard group duration决定了每个shard group跨越多少时间。具体间隔由retention policy中的SHARD DURATION决定。例如，如果retention policy的SHARD DURATION设置为1w，则每个shard group将跨越一周，并包含时间戳在该周内的所有点。</li>
-</ul>
-</li>
-<li>series：InfluxDB数据结构的集合，一个特定的series由measurement，tag set和retention policy组成。！field set不是series的一部分</li>
-<li>schema：数据在InfluxDB里面怎么组织。InfluxDB的schema的基础是database，retention policy，series，measurement，tag key，tag value以及field keys。</li>
-<li>shard：包含实际的编码和压缩数据，并由磁盘上的TSM文件表示。 每个shard都属于唯一的一个shard group。多个shard可能存在于单个shard group中。每个shard包含一组特定的series。给定shard group中的给定series上的所有点将存储在磁盘上的相同shard（TSM文件）中。</li>
-<li>shard group：是shard的逻辑组合。shard group由时间和retention policy组织。包含数据的每个retention policy至少包含一个关联的shard group。给定的shard group包含其覆盖的间隔的数据的所有shard。每个shard group跨越的间隔是shard的持续时间。</li>
-</ul>
-<h2 id="InfluxDB读写"><a href="#InfluxDB读写" class="headerlink" title="InfluxDB读写"></a>InfluxDB读写</h2><ol>
-<li>命令行工具<ul>
-<li>influx命令行连接本地InfluxDB：直接通过InfluxDB的HTTP接口(如果没有修改，默认是8086)来和InfluxDB通信。（说明：也可以直接发送裸的HTTP请求来操作数据库，例如curl）<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">$ influx -precision rfc3339</span><br><span class="line">Connected to http://localhost:8086 version 1.2.x // </span><br><span class="line">InfluxDB shell 1.2.x</span><br><span class="line">&gt;</span><br></pre></td></tr></table></figure>
-InfluxDB的HTTP接口默认起在8086上，所以influx默认也是连的本地的8086端口。-precision参数表明了任何返回的时间戳的格式和精度，如 rfc3339是让InfluxDB返回RFC339格式(YYYY-MM-DDTHH:MM:SS.nnnnnnnnnZ)的时间戳。</li>
-<li>数据格式：将数据点写入InfluxDB，只需要遵守如下的行协议：<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;measurement&gt;[,&lt;tag-key&gt;=&lt;tag-value&gt;...] &lt;field-key&gt;=&lt;field-value&gt;[,&lt;field2-key&gt;=&lt;field2-value&gt;...] [unix-nano-timestamp]</span><br></pre></td></tr></table></figure>
-InfluxDB里存储的数据被称为时间序列数据，其包含一个数值。时序数据有零个或多个数据点，每一个都是一个指标值。数据点包括time(一个时间戳)，measurement(例如cpu_load)，至少一个k-v格式的field(也即指标的数值例如 “value&#x3D;0.64”或者“temperature&#x3D;21.2”)，零个或多个tag，其一般是对于这个指标值的元数据(例如“host&#x3D;server01”, “region&#x3D;EMEA”)。<br>可以将measurement类比于SQL里的table，其主键索引总是时间戳。tag和field是在table里的其他列，tag是被索引起来的，field没有。不同之处在于InfluxDB里，你可以有几百万的measurements，不用事先定义数据的scheme，且null值不会被存储。</li>
-<li><strong>使用CLI插入单条的时间序列数据到InfluxDB中，用INSERT后跟数据点：</strong><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">&gt; use testdb</span><br><span class="line">Using database testdb</span><br><span class="line">&gt; INSERT cpu,host=serverA,region=us_west value=0.64</span><br></pre></td></tr></table></figure>
-这样一个measurement为cpu，tag是host和region，value值为0.64的数据点被写入了InfluxDB中。</li>
-<li>现在我们查出写入的这笔数据：<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">&gt; SELECT <span class="string">&quot;host&quot;</span>, <span class="string">&quot;region&quot;</span>, <span class="string">&quot;value&quot;</span> FROM <span class="string">&quot;cpu&quot;</span></span><br><span class="line">name: cpu</span><br><span class="line">---------</span><br><span class="line">time                                     host         region   value</span><br><span class="line">2015-10-21T19:28:07.580664347Z  serverA      us_west     0.64</span><br><span class="line"></span><br><span class="line">&gt; delete FROM <span class="string">&quot;cpu&quot;</span> WHERE <span class="string">&quot;host&quot;</span> = <span class="string">&#x27;serverA&#x27;</span> <span class="comment"># 不带where将删除measurement所有数据</span></span><br></pre></td></tr></table></figure>
-我们在写入的时候没有包含时间戳，当没有带时间戳的时候，InfluxDB会自动添加本地的当前时间作为它的时间戳。</li>
-</ul>
-</li>
-<li>HTTP 请求<ul>
-<li>写数据 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl -i -XPOST <span class="string">&#x27;http://localhost:8086/write?db=mydb&#x27;</span> --data-binary <span class="string">&#x27;cpu_load_short,host=server01,region=us-west value=0.64 1434055562000000000&#x27;</span></span><br></pre></td></tr></table></figure></li>
-<li>读数据 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl -G <span class="string">&#x27;http://localhost:8086/query?pretty=true&#x27;</span> --data-urlencode <span class="string">&quot;db=mydb&quot;</span> --data-urlencode <span class="string">&quot;q=SELECT \&quot;value\&quot; FROM \&quot;cpu_load_short\&quot; WHERE \&quot;region\&quot;=&#x27;us-west&#x27;&quot;</span></span><br></pre></td></tr></table></figure></li>
-</ul>
-</li>
-<li>客户端库，InfluxDB 提供了多种编程语言的客户端库，如Python、Go、Java等，可以方便地在应用程序中读写数据。</li>
-<li>采样和数据保留 <a target="_blank" rel="noopener" href="https://jasper-zhang1.gitbooks.io/influxdb/content/Guide/downsampling_and_retention.html">https://jasper-zhang1.gitbooks.io/influxdb/content/Guide/downsampling_and_retention.html</a></li>
-</ol>
-<h2 id="集群读写"><a href="#集群读写" class="headerlink" title="集群读写"></a>集群读写</h2><ul>
-<li>分片Shard：<strong>InfluxDB集群读写的基本单位分片是时间序列数据的物理存储单位</strong>，每个分片包含一段时间范围内的数据。<br>复制因子为X，则在每个分片的数据同步到X个节点（部署influxdb的主机）上。<br>分片的划分依据是时间范围和数据的存储策略（Retention Policy）。在集群环境中，分片可以分布在不同的节点上，以实现数据的分布式存储和负载均衡。这样可以提高数据的读写性能和系统的可扩展性。<br>确定数据属于哪个分片的过程主要涉及以下几个步骤：数据写入时，首先根据时间戳确定属于哪个Shard Group（分片组）。然后，基于Measurement和Tag的值计算哈希值。最后，根据哈希值将数据分配到具体的分片。<blockquote>
-<p>shard :&#x3D; shardGroup.shards[fnv.New64a(key) % len(shardGroup.Shards)]</p>
-</blockquote>
-</li>
-<li>分片组Shard groups：集群在一个分片组内创建分片，以最大限度地利用数据节点的数量。<br>分片数计算：当集群有 N 个数据节点且副本因子为 X 时，每个分片组中会创建 floor(N&#x2F;X) 个分片（向下取整）<br>示例：若集群有 4 个数据节点，副本因子为 2，则每个分片组包含 4&#x2F;2&#x3D;2 个分片（每个分片在 2 个节点上复制）<!-- 这意味着每天都会为写入的数据创建一个新的shard组。？在每个shard组中创建2个shard。由于复制因子为2，这两个分片中的每一个都在2个服务器上复制。例如，我们有一个2016年09月19日的shard组，它有两个shard 1和2。将Shard 1复制到服务器A和B，将Shard 2复制到服务器C和D。写入值时，集群必须首先确定shard组中的哪个shard应该接收写入，通过对测量+排序标记集（元序列）进行散列并将桶存储到正确的分片中来完成。 --></li>
-<li>集群写入：<br>假设一个HTTP写操作被发送到服务器D，数据属于分片1。写操作需要被复制到分片1的所有者：数据节点A和B。当写操作进入D时，该节点从其亚转移的本地缓存中确定需要将写操作复制到A和B，并立即尝试对两者进行写操作。<br>每个对HTTP API的请求都可以通过一致性查询参数指定一致性级别。 <a target="_blank" rel="noopener" href="https://docs.influxdata.com/enterprise_influxdb/v1/concepts/clustering/#write-consistency">https://docs.influxdata.com/enterprise_influxdb/v1/concepts/clustering/#write-consistency</a></li>
-<li>集群查询：<br>根据查询的时间段和数据的复制因子进行分布的。例如，如果保留策略的复制因子为4，则接收查询的协调数据节点将随机选择存储该分片副本的4个数据节点中的任何一个来接收查询。如果我们假设系统的分片持续时间为一天，那么对于查询覆盖的每一天，协调节点都会选择一个数据节点来接收当天的查询。<br>协调节点尽可能在本地执行和完成查询。如果一个查询必须扫描多个shard组（在上面的例子中是多个天），协调节点将查询转发给其他节点，以查找本地没有的shard。查询与扫描自己的本地数据并行转发。查询被分发到尽可能多的节点，以查询每个分片组一次。当结果从每个数据节点返回时，协调数据节点将它们组合成返回给用户的最终结果。</li>
-<li><strong>Shard Group 与 Shard 的实战示例：</strong><ol>
-<li>场景描述，假设有以下配置：<br>Retention Policy:  Duration: 30d  | Replication Factor: 2  | Shard Group Duration: 1d，<br>集群数据节点: 4 个（A&#x2F;B&#x2F;C&#x2F;D）</li>
-<li><strong>分片组创建</strong><br>时间划分：每天 00:00 自动创建新的分片组（如 2025-04-02 ~ 2025-04-03）<br>分片数：<code>4/2=2</code> 个分片（Shard 1 &amp; 2）</li>
-<li><strong>分片分布</strong><br>分片 1    | 副本节点 A, B          | 存储内容  所有哈希值模2&#x3D;0的 Series Key 数据<br>分片 2    | 副本节点 C, D          | 存储内容  所有哈希值模2&#x3D;1的 Series Key 数据   </li>
-<li>数据写入示例<br>当写入 <code>cpu,host=svr1 usage=80</code>：Series Key &#x3D; <code>cpu,host=svr1</code>，哈希值模2&#x3D;1 ⇒ 分片2，数据同时写入节点 C 和 D</li>
-<li>数据查询流程<br>查询 <code>SELECT * FROM cpu WHERE time &gt; &#39;2025-04-02&#39;</code>：定位到 2025-04-02 分片组，  协调节点同时向 A&#x2F;B（分片1）和 C&#x2F;D（分片2）发起查询， 合并结果后返回</li>
-</ol>
-</li>
-</ul>
-<h2 id="集群部署"><a href="#集群部署" class="headerlink" title="集群部署"></a>集群部署</h2><p>Docker安装操作单例InfluxDB <a target="_blank" rel="noopener" href="https://www.cnblogs.com/nhdlb/p/16409849.html">https://www.cnblogs.com/nhdlb/p/16409849.html</a><br>Docker快速开始集群InfluxDB <a target="_blank" rel="noopener" href="https://github.com/chengshiwen/influxdb-cluster/wiki#docker-%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B">https://github.com/chengshiwen/influxdb-cluster/wiki#docker-%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B</a></p>
-<p>在使用容器多节点部署InfluxDB时，数据库、容器、Docker、主机和Kubernetes（k8s）之间的关系可以理解如下：</p>
-<ul>
-<li>数据库（InfluxDB）：InfluxDB是一个时序数据库，用于存储和查询时间序列数据。在多节点部署中，InfluxDB可以运行在多个容器中，以实现高可用性和负载均衡。</li>
-<li>容器：容器是一个轻量级、独立的运行环境，用于打包和运行应用程序及其依赖项。InfluxDB可以被打包成一个容器镜像，并在多个容器实例中运行。</li>
-<li>Docker：Docker是一个容器化平台，用于创建、部署和管理容器。Docker负责启动和管理运行InfluxDB的容器。</li>
-<li>主机：主机是运行Docker和容器的物理或虚拟机器。在多节点部署中，可能有多个主机，每个主机上运行一个或多个InfluxDB容器。</li>
-<li>Kubernetes（k8s）：一个开源的容器编排平台，用于自动化部署、扩展和管理容器化应用程序。Kubernetes可以管理多个主机上的容器，提供服务发现、负载均衡、自动扩展和自愈能力。在多节点部署中，Kubernetes可以管理InfluxDB容器的部署，确保它们在多个节点上运行，并提供高可用性和扩展性。</li>
-<li>关系总结：InfluxDB 作为数据库运行在 容器 中。容器 由 Docker 创建和管理。Docker 运行在 主机 上。Kubernetes 管理多个 主机 上的 Docker 容器，提供编排和管理功能。通过这种方式，InfluxDB可以在一个分布式环境中高效运行，利用Kubernetes的编排能力实现自动化管理和扩展。</li>
-</ul>
-<p>Kubernetes 存储与 InfluxDB Shard 的关系解析</p>
-<ol>
-<li><strong>PV&#x2F;PVC</strong>：是 Kubernetes 管理存储资源的抽象层。PV 描述物理存储资源（如 NFS、云盘等），PVC 是 Pod 对存储资源的请求声明。PVC 绑定到 PV 后，Pod 通过挂载 PVC 使用持久化存储。</li>
-<li><strong>Shard</strong>：是 InfluxDB 存储引擎的物理存储单元，表现为磁盘上的 TSM 文件（Time-Structured Merge Tree），每个 Shard 对应一个时间范围内的时序数据块。Shard 的存储路径通常位于 PVC 挂载的 <code>/var/lib/influxdb/data</code> 目录下。<br>每个 Shard 包含：时间序列索引（.tsi 文件），压缩后的时序数据块（.tsm 文件），WAL（Write-Ahead Log）日志文件（.wal） 其路径结构为：<code>/var/lib/influxdb/data/&lt;database&gt;/&lt;retention_policy&gt;/&lt;shard_id&gt;</code>。</li>
-<li>重建 PVC 导致数据丢失的本质问题<br>• <strong>PVC 删除与 PV 回收策略</strong>：若 PVC 的回收策略为 <code>Delete</code>（默认），删除 PVC 会导致 Kubernetes 清理其绑定的 PV 及底层存储数据（如 NFS 目录、云盘等）。此时 <code>/var/lib/influxdb</code> 下的 <code>data</code>、<code>meta</code> 目录被清空，导致 Shard 文件丢失。<br>• Shard 文件丢失会导致对应时间范围的时序数据不可查询，触发 <code>ERR: shard not found</code> 错误。<br>• Meta 文件丢失会破坏集群元数据一致性，导致用户权限、分片策略等配置失效。</li>
-</ol>
-<h2 id="InfluxDB-备份与恢复"><a href="#InfluxDB-备份与恢复" class="headerlink" title="InfluxDB 备份与恢复"></a>InfluxDB 备份与恢复</h2><p><a target="_blank" rel="noopener" href="https://docs.influxdata.com/enterprise_influxdb/v1/administration/backup-and-restore/">https://docs.influxdata.com/enterprise_influxdb/v1/administration/backup-and-restore/</a><br><a target="_blank" rel="noopener" href="https://blog.csdn.net/weixin_46560589/article/details/127748939">https://blog.csdn.net/weixin_46560589/article/details/127748939</a></p>
-<p>InfluxDB Enterprise支持在集群实例、单个数据库和保留策略以及单个分片中备份和恢复数据。</p>
-<ol>
-<li>备份整个实例，即所有数据库（全量备份）。命令如下：<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">influxd backup -portable /path/to/backup</span><br></pre></td></tr></table></figure></li>
-<li>备份单个数据库<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">influxd backup -portable -database &lt;database_name&gt; /path/to/backup</span><br></pre></td></tr></table></figure></li>
-<li>增量备份：对于较大的数据集，可以进行增量备份，只备份自上次全量或增量备份以来的数据<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">influxd backup -portable -start &lt;timestamp&gt; /path/to/backup</span><br></pre></td></tr></table></figure></li>
-</ol>
-<p>备份的数据可以恢复到新实例或现有实例中。</p>
-<ol>
-<li>恢复整个实例，包括所有的数据库。命令如下：<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">influxd restore -portable /path/to/backup</span><br></pre></td></tr></table></figure></li>
-<li>恢复单个数据库<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">influxd restore -portable -db &lt;database_name&gt; /path/to/backup</span><br></pre></td></tr></table></figure></li>
-<li>有时你可能希望将备份的数据恢复到另一个数据库，可以使用 <code>-newdb</code> 选项来实现：<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">influxd restore -portable -db &lt;old_database_name&gt; -newdb &lt;new_database_name&gt; /path/to/backup</span><br></pre></td></tr></table></figure></li>
-</ol>
-<h2 id="导出和导入数据"><a href="#导出和导入数据" class="headerlink" title="导出和导入数据"></a>导出和导入数据</h2><p>对于大多数InfluxDB Enterprise应用程序，备份和恢复实用程序提供了备份和恢复策略所需的工具。但是，在某些情况下，标准备份和恢复实用程序可能无法充分处理应用程序中的大量数据。作为标准备份和恢复实用程序的替代方案，可以使用InfluxDB influx_inspect export和涌入-import命令为灾难恢复和备份策略创建备份和恢复过程。</p>
-<ol>
-<li>数据库导出：容器层面命令，指定 数据文件和 写前日志(WAL)文件的存储目录，将指定数据库中指定时间的数据导出到指定文件。<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">root@influxdb-e2cb6c913a191e56c134e-data-0:/<span class="comment"># influx_inspect export -datadir &quot;/var/lib/influxdb/data&quot; -waldir &quot;/var/lib/influxdb/wal&quot; -out &quot;influxdb_test01_dump_out&quot; -database &quot;test01&quot; -start &quot;2024-10-22T00:00:00Z&quot;</span></span><br><span class="line">writing out tsm file data <span class="keyword">for</span> test01/autogen...complete.</span><br><span class="line">writing out wal file data <span class="keyword">for</span> test01/autogen...complete.</span><br><span class="line">root@influxdb-e2cb6c913a191e56c134e-data-0:/<span class="comment"># cat influxdb_test01_dump_out</span></span><br><span class="line"><span class="comment"># INFLUXDB EXPORT: 2024-10-22T00:00:00Z - 2262-04-11T23:47:16Z</span></span><br><span class="line"><span class="comment"># DDL</span></span><br><span class="line">CREATE DATABASE test01 WITH NAME autogen</span><br><span class="line"><span class="comment"># DML</span></span><br><span class="line"><span class="comment"># CONTEXT-DATABASE:test01</span></span><br><span class="line"><span class="comment"># CONTEXT-RETENTION-POLICY:autogen</span></span><br><span class="line"><span class="comment"># writing tsm data</span></span><br><span class="line">temp,location=room1 value=24.5 1729589246099070937</span><br><span class="line">temp,location=room2 value=22.5 1729589253425715740</span><br><span class="line">temp,location=room3 value=22 1729649010554978701</span><br><span class="line"><span class="comment"># writing wal data</span></span><br></pre></td></tr></table></figure></li>
-<li>数据库导入：容器层面执行命令，使用admin账号，指定文件、数据库、时间戳精度<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">root@influxdb-e73f149ff7192bd87d190-data-1:/<span class="comment"># influx -import -path=&#x27;influxdb_test01_dump_out&#x27; -precision=ns -username=&#x27;&#x27; -password=&#x27;&#x27;</span></span><br><span class="line">2024/10/25 03:21:47 Processed 1 commands</span><br><span class="line">2024/10/25 03:21:47 Processed 2 inserts</span><br><span class="line">2024/10/25 03:21:47 Failed 0 inserts</span><br></pre></td></tr></table></figure></li>
-<li>实例导出：把influxdb集群实例中所有数据库的数据导出，不加 <code>-database</code>，加 <code>-compress</code></li>
-<li>实例导入：加<code>-compressed</code> 导入压缩文件，本质上是先解压后倒入</li>
-</ol>
-<h2 id="InfluxDB节点迁移"><a href="#InfluxDB节点迁移" class="headerlink" title="InfluxDB节点迁移"></a>InfluxDB节点迁移</h2><p>Data节点迁移方案评审：先迁移后逐个恢复分片数据。已验证在分片副本大小70M、写入数据达2000point&#x2F;s的情况下直接copy-shard会导致增量数据丢失，考虑在copy-shard前先执行truncate-shards截断热分片（集群中所有写入最新数据的分片，截断后关闭写入，变成冷分片），并在所有Data节点上创建该分片的新热分片副本，也就是在迁移节点上恢复了全部原有分片的新热分片副本，最新数据写入这个副本，然后再逐个从健康节点上的冷分片副本copy-shard恢复出分片的历史数据（迁移前分片副本原有的数据&amp;迁移过程中未能写入的数据），该分片数据完全恢复；自测符合预期</p>
-<ol>
-<li>在做迁移操作前，先记录迁移节点拥有的分片副本，后续从健康节点的相同副本中恢复出来；<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">kubectl <span class="built_in">exec</span> -i influxdb-xx-meta-0 -n influxdb -- influxd-ctl show-shards <span class="comment"># 或influx命令行执行show shards</span></span><br></pre></td></tr></table></figure></li>
-<li>迁移后更新节点&#x2F;分片元信息，新data-0节点丢失db1的shard3，另外_internal的db1转移到健康节点data-1上了<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">kubectl <span class="built_in">exec</span> -i influxdb-xx-meta-0 -n influxdb -- influxd-ctl remove-data influxdb-xx-data-0.influxdb-xx-data:8088</span><br><span class="line">kubectl <span class="built_in">exec</span> -i influxdb-xx-meta-0 -n influxdb -- influxd-ctl add-data influxdb-xx-data-0.influxdb-xx-data:8088</span><br></pre></td></tr></table></figure></li>
-<li>持续写入数据到db1(只能写入健康节点上的db1分片副本)，某一时刻执行truncate-shards，db1的shard3切断，新热分片shard4的分片副本分配到data-1以及迁移后的data-0中，此刻开始写入db1的新数据在data-0和data-1上的分片中一致（一个数据库的分片可能有多个，但只有一个正在写入，其他都是冷分片）<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">kubectl <span class="built_in">exec</span> -i influxdb-xx-meta-0 -n influxdb -- influxd-ctl truncate-shards</span><br></pre></td></tr></table></figure></li>
-<li>最后再恢复历史数据，也就是执行迁移前的data-0节点拥有的分片副本数据，以及迁移完成前应该写入但没有写入data-0的数据。从健康的data-1上的分片副本copy-shard而来，导出文件可见data-0和data-1上的db1数据完全一致<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 对于_internal分片的转移 先copy后remove</span></span><br><span class="line">kubectl <span class="built_in">exec</span> -i influxdb-xx-meta-0 -n influxdb -- influxd-ctl copy-shard influxdb-xx-data-1.influxdb-xx-data:8088 influxdb-xx-data-0.influxdb-xx-data:8088 1</span><br><span class="line">kubectl <span class="built_in">exec</span> -i influxdb-xx-meta-0 -n influxdb -- influxd-ctl remove-shard influxdb-xx-data-1.influxdb-xx-data:8088 1</span><br></pre></td></tr></table></figure>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 分片的物理文件 wal&amp;tsm</span></span><br><span class="line">kubectl <span class="built_in">exec</span> -i influxdb-xx-data-0 -n influxdb -- <span class="built_in">ls</span> /var/lib/influxdb/data</span><br><span class="line">kubectl <span class="built_in">exec</span> -i influxdb-xx-data-0 -n influxdb -- <span class="built_in">ls</span> /var/lib/influxdb/wal</span><br></pre></td></tr></table></figure>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 可能要等wal落tsm</span></span><br><span class="line">kubectl <span class="built_in">exec</span> -i influxdb-xx-data-0 -n influxdb -- influx_inspect <span class="built_in">export</span> -datadir <span class="string">&quot;/var/lib/influxdb/data&quot;</span> -waldir <span class="string">&quot;/var/lib/influxdb/wal&quot;</span> -out <span class="string">&quot;influxdb_dump_out&quot;</span> -database <span class="string">&quot;db1&quot;</span></span><br><span class="line">kubectl <span class="built_in">exec</span> -i influxdb-xx-data-0 -n influxdb -- <span class="built_in">md5sum</span> influxdb_dump_out</span><br></pre></td></tr></table></figure></li>
-</ol>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2024/09/22/InfluxDB/" data-id="cmv5g186500050gv5c998adpq" data-title="InfluxDB" class="article-share-link"><span class="fa fa-share">Share</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
 
 
   <nav id="page-nav">
@@ -7229,7 +7290,7 @@ InfluxDB里存储的数据被称为时间序列数据，其包含一个数值。
   <div class="widget-wrap">
     <h3 class="widget-title">Archives</h3>
     <div class="widget">
-      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2046/12/">December 2046</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2046/08/">August 2046</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2027/07/">July 2027</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/11/">November 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/04/">April 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/01/">January 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/12/">December 2025</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/10/">October 2024</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/09/">September 2024</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/08/">August 2024</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/05/">May 2024</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/01/">January 2024</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/10/">October 2023</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/07/">July 2023</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/04/">April 2023</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/09/">September 2022</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/06/">June 2022</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/03/">March 2022</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/02/">February 2022</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2021/09/">September 2021</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2021/08/">August 2021</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2020/09/">September 2020</a></li></ul>
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2046/12/">December 2046</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2046/08/">August 2046</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2027/07/">July 2027</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">December 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/11/">November 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/04/">April 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/01/">January 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/12/">December 2025</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/10/">October 2024</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/09/">September 2024</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/08/">August 2024</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/05/">May 2024</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/01/">January 2024</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/10/">October 2023</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/07/">July 2023</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/04/">April 2023</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/09/">September 2022</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/06/">June 2022</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/03/">March 2022</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/02/">February 2022</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2021/09/">September 2021</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2021/08/">August 2021</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2020/09/">September 2020</a></li></ul>
     </div>
   </div>
 
@@ -7254,7 +7315,15 @@ InfluxDB里存储的数据被称为时间序列数据，其包含一个数值。
           </li>
         
           <li>
-            <a href="/2026/11/11/%E7%A4%BE%E6%8B%9B2026/">S 招 2026</a>
+            <a href="/2026/12/07/00_%E4%B8%AA%E4%BA%BA%E8%83%8C%E6%99%AF%E4%B8%8E%E6%B1%82%E8%81%8C%E7%8A%B6%E6%80%81/">(no title)</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/07/01_%E9%A1%B9%E7%9B%AE%E4%BA%8B%E5%AE%9E%E3%80%81%E9%9D%A2%E8%AF%95%E5%A4%8D%E7%9B%98%E4%B8%8E%E6%8A%80%E6%9C%AF%E8%83%BD%E5%8A%9B/">(no title)</a>
+          </li>
+        
+          <li>
+            <a href="/2026/11/11/%E7%A4%BE%E6%8B%9B2026/">社招 2026</a>
           </li>
         
           <li>
@@ -7271,14 +7340,6 @@ InfluxDB里存储的数据被称为时间序列数据，其包含一个数值。
         
           <li>
             <a href="/2025/12/08/MongoDB/">MongoDB</a>
-          </li>
-        
-          <li>
-            <a href="/2024/10/22/Docker_K8s/">Kubernetes</a>
-          </li>
-        
-          <li>
-            <a href="/2024/09/22/InfluxDB/">InfluxDB</a>
           </li>
         
       </ul>
