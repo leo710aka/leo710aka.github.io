@@ -4232,7 +4232,7 @@
 </tbody></table>
 <p>遗留项按验证价值排序：生产构建与依赖；真实业务输入及CIT配置；757MB对象构成；准确GC时间线；消费&#x2F;业务位点与数据补写对账；数据库与Redis时延；当前实现重放及单因素修复对照。</p>
 <p>如果旧文件、截图和生产输入始终无法找回，仍应保留这些边界。可以把当前实现的分配热点、对象保留路径和可靠性缺陷验证清楚，但不能把合成实验写成已还原7.12全部历史细节。</p>
-<h2 id="12-11-CMDB-新项目点"><a href="#12-11-CMDB-新项目点" class="headerlink" title="12.11 ? CMDB 新项目点"></a>12.11 ? CMDB 新项目点</h2><p>可以将它定位为 “CMDB 多源采集与自动入库”，突出从设备采集结果到配置项数据的自动化处理能力，而不是故障治理。</p>
+<h2 id="CMDB-新项目点"><a href="#CMDB-新项目点" class="headerlink" title="? CMDB 新项目点"></a>? CMDB 新项目点</h2><p>可以将它定位为 “CMDB 多源采集与自动入库”，突出从设备采集结果到配置项数据的自动化处理能力，而不是故障治理。</p>
 <p>亮点描述 围绕多设备、多脚本采集场景，构建采集结果自动入库链路：通过 Kafka 接收异步采集结果，利用 Redis 暂存并汇聚大结果分片，基于 CIT 元模型完成字段映射、主键匹配及维护规则处理，支持配置项新增、更新和变更历史记录，并通过 MongoDB 批量写入完成数据落库。</p>
 <p>其中最有辨识度的不是技术栈，而是 “基于 CIT 元模型驱动入库”：不同采集脚本的数据，通过字段映射、主键和维护规则配置，进入统一处理流程，无需为每类配置项单独编写入库逻辑。</p>
 <h3 id="简历一句话"><a href="#简历一句话" class="headerlink" title="简历一句话"></a>简历一句话</h3><p>负责 CMDB 采集结果自动入库功能，基于 Kafka、Redis 实现异步结果接收与分片汇聚，结合 CIT 元模型完成字段映射、主键匹配、配置项批量新增更新及变更历史留痕。</p>
@@ -4281,7 +4281,278 @@
 </ol>
 <p>这三步跑通，就能证明你准备写进简历的<strong>采集入库核心功能</strong>。定时调度、任务下发和设备执行属于上游扩展，可以后续接入；并发压测和 Full GC 复现不属于这次必要范围。</p>
 <p><strong>结论：现有文档可以作为功能复现的设计依据，但要形成“照着做就能跑通”的闭环，还需要补一套经过验证的隔离配置、初始化数据、消息投递步骤和验收结果。</strong> 不需要重写整份报告，补齐这个最小运行案例即可。</p>
-<h2 id="12-11-复盘-CMDB-读写链路"><a href="#12-11-复盘-CMDB-读写链路" class="headerlink" title="12.11 [复盘] CMDB 读写链路"></a>12.11 [复盘] CMDB 读写链路</h2><p>···</p>
+<h2 id="12-11-复盘-CMDB-核心读写链路"><a href="#12-11-复盘-CMDB-核心读写链路" class="headerlink" title="12.11 [复盘] CMDB 核心读写链路"></a>12.11 [复盘] CMDB 核心读写链路</h2><p>本文描述 CMDB 实例的建模、读、写、删、历史与缓存，并用一个资产生命周期案例串起各服务和数据的变化。不包含部署拓扑、故障历史或采集任务；本次核实的主路径不依赖 <code>ops-synapplication-task</code>。</p>
+<h4 id="0-CMDB-是什么"><a href="#0-CMDB-是什么" class="headerlink" title="0. CMDB 是什么"></a>0. CMDB 是什么</h4><p><strong>CMDB（Configuration Management Database，配置管理数据库）</strong>是运维的配置数据底座，用来回答：有哪些受管对象、它们的属性是什么、彼此如何关联、发生过哪些变更。例如，可以从一条操作系统记录查到它所属的服务或应用系统。</p>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>含义</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>资产</td>
+<td>从运维角度看需要管理的资源或对象。本文不特指财务固定资产。</td>
+<td>一台物理服务器、一台虚拟机，或其中运行的操作系统。</td>
+</tr>
+<tr>
+<td>CIT（Configuration Item Type，配置项类型）</td>
+<td>一类配置项的模型，定义它有哪些字段、字段类型是什么、用哪些关键属性识别记录。</td>
+<td>「操作系统」是一个 CIT，可定义 IP、云厂商、主机名等字段。</td>
+</tr>
+<tr>
+<td>实例（CI，Configuration Item，配置项）</td>
+<td>按某个 CIT 登记的一条具体记录，是受管对象在 CMDB 中的数据表示。</td>
+<td>IP 为 <code>192.0.2.10</code>、云厂商为 <code>vendor-a</code> 的一条操作系统记录。</td>
+</tr>
+</tbody></table>
+<p>简单说，<strong>资产是管理对象，CIT 定义怎么记录，实例是实际记录下来的数据</strong>。本文所说的「模型配置」是定义，「实例读写」是操作这些具体记录。</p>
+<h4 id="1-数据模型与服务边界"><a href="#1-数据模型与服务边界" class="headerlink" title="1. 数据模型与服务边界"></a>1. 数据模型与服务边界</h4><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>存储</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CIT 基本信息</td>
+<td>MongoDB <code>citinfo</code></td>
+<td>定义和识别模型，例如模型别名；syn 校验时检查模型是否存在。</td>
+</tr>
+<tr>
+<td>CIT 字段配置</td>
+<td>MongoDB <code>citfieldsinfo</code></td>
+<td>按模型别名维护表单字段、类型、选项、关键属性等元数据。它不仅是页面表头，也是字段校验和翻译的输入。</td>
+</tr>
+<tr>
+<td>关键属性规则</td>
+<td>MongoDB <code>citprimaryfield</code></td>
+<td>按 <code>aliasname</code> 存储规则的 <code>priority</code> 和 <code>condition</code>。一个规则可含多个字段；组合中的字段一起匹配，有多组规则时按优先级选择第一组入参齐备的规则。</td>
+</tr>
+<tr>
+<td>当前实例</td>
+<td>MongoDB <code>&lt;小写别名&gt;_instance_data</code></td>
+<td>一条文档对应一个实例。<code>_id</code> 是物理主键，正常关键属性写入未命中时由应用生成字符串 ID；业务关键属性由模型配置，不等同于 <code>_id</code> 或数据库唯一索引。</td>
+</tr>
+<tr>
+<td>实例变更历史</td>
+<td>MongoDB <code>&lt;小写别名&gt;_updatehistorycit_data</code></td>
+<td>历史文档有独立 <code>_id</code>，通过 <code>citId</code> 指向实例，用 <code>cit_instance_version</code> 和 <code>sameUpdate</code> 关联同次变更，更新项包含 <code>fieldName</code>、<code>oldValue</code>、<code>newValue</code>。</td>
+</tr>
+<tr>
+<td>对外接入配置</td>
+<td>MongoDB <code>converteruser</code>、<code>dataconverter</code></td>
+<td>系统账号、连接器目标与模式、系统授权、调用字段和模型字段之间的映射。</td>
+</tr>
+<tr>
+<td>消费视图配置</td>
+<td>MongoDB <code>view_credential</code>、<code>table_relation</code> 等</td>
+<td>凭证到视图的映射，以及主模型、关联关系、字段投影、查询条件等配置。</td>
+</tr>
+</tbody></table>
+<p>修改模型配置不等于迁移实例。新增字段不会自动给所有存量文档补值；同一实例集合可同时存在新旧字段形态。当前模型编辑路径还支持对实例字段执行重命名处理，不能把“只加字段、不改存量”当成系统硬约束。变更业务关键属性时，应同时检查写入和删除连接器、按旧键查单条的调用、存量数据和实际索引。</p>
+<table>
+<thead>
+<tr>
+<th>入口</th>
+<th>主路径</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>页面</td>
+<td><code>ops-cmdb</code> 负责模型配置、页面权限和实例操作编排；模型配置和实例列表可直接访问 MongoDB，主实例新增&#x2F;编辑和删除委托 syn。</td>
+</tr>
+<tr>
+<td>对外接口</td>
+<td><code>ops-data-access</code> 做认证、连接器校验和字段转换；写入交给 syn；读取按来源走 syn 或 <code>ops-cmdb</code>；删除经 <code>ops-cmdb</code> 完成归档编排，再由 syn 删除。接入服务自身也读 MongoDB 配置，并非完全不接触数据库。</td>
+</tr>
+<tr>
+<td>底层接口</td>
+<td><code>ops-synapplication</code> 提供关键属性合并、按 ID 合并、校验、消费视图查询、实例删除等接口，并执行对应的 MongoDB 操作。直接调用内部接口不等同于经过外部连接器。</td>
+</tr>
+</tbody></table>
+<h4 id="2-页面操作"><a href="#2-页面操作" class="headerlink" title="2. 页面操作"></a>2. 页面操作</h4><ol>
+<li><strong>定义模型</strong>：在 <code>ops-cmdb</code> 配置 CIT、字段和关键属性。模型编辑路径更新 <code>citfieldsinfo</code>、记录模型配置变更、重写 <code>citprimaryfield</code> 规则，再删除对应字段配置缓存。这里的模型配置历史与实例版本是两套记录。</li>
+<li><strong>列表查询</strong>：页面实例列表（<code>POST /instance/page/&#123;alias&#125;</code>）由 <code>ops-cmdb</code> 查实例集合，按入口合并查询及数据权限条件、分页、排序，再按模型定义翻译显示字段。不必绕到 syn 的消费视图查询。</li>
+<li><strong>新增&#x2F;编辑</strong>：实例维护入口（例如 <code>POST /instance/merger/&#123;alias&#125;</code>）传已有 <code>_id</code> 编辑，缺省时由 <code>ops-cmdb</code> 生成 <code>_id</code>；页面服务检查模型、补充操作人、时间和来源等，再调用 syn 的 <code>/api/single_merge_inst/&#123;alias&#125;/&#123;creator&#125;</code>。syn 校验、对比旧文档并写历史，最后落实例。页面新增不是直接复用对外接口的“按业务键查 <code>_id</code>”入口。</li>
+<li><strong>删除</strong>：页面服务按模型和数据权限筛选可删 ID，读取原实例并调用归档流程，之后调 syn 的 <code>/api/deletebyids_inst/&#123;alias&#125;</code> 清理关联并按 ID 删除实例。正常列表中不再有该文档，不是只设一个软删标记。归档和实例删除并不是同一条原子指令。</li>
+</ol>
+<h4 id="3-对外接口"><a href="#3-对外接口" class="headerlink" title="3. 对外接口"></a>3. 对外接口</h4><p>所有下列接口均为 POST，路径相对于 <code>ops-data-access</code> 的访问前缀。先调用 <code>/login/direct</code>，将成功响应 <code>param</code> 中的 token 原样放入 <code>Authorization</code> 请求头；应用直接读取整个头作为 token，不自行加 <code>Bearer </code>。普通系统账号须已启用；写入、删除和直接 CIT 传出分支按连接器校验对接系统（内置管理账号有豁免）。消费视图分支不执行同一套接入层 <code>sysIds</code> 检查，不要把各分支的授权行为视为相同。</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>路径</th>
+<th>关键入参</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>单条、批量写入</td>
+<td><code>/storage/direct</code>、<code>/storages/direct</code></td>
+<td>写入连接器 <code>mid</code>、<code>moduleName</code>、<code>name</code>，及单条 <code>data</code> 或批量 <code>datas</code>。</td>
+</tr>
+<tr>
+<td>分页查询</td>
+<td><code>/view/direct</code>、<code>/viewRaw/direct</code></td>
+<td><code>viewid</code>、<code>startPage</code>、<code>pageSize</code>、<code>queryCondition</code>、<code>orderBy</code>，以及参与必填校验的 <code>moduleName</code> 和 <code>name</code>。Raw 分支请求原始值，不采用普通分支的显示值翻译。</td>
+</tr>
+<tr>
+<td>单条、批量删除</td>
+<td><code>/delete/direct</code>、<code>/deletes/direct</code></td>
+<td>删除连接器 <code>mid</code>、<code>moduleName</code>、<code>name</code>、<code>data</code> 或 <code>datas</code>；<code>type</code> 影响定位方式和未命中处理。</td>
+</tr>
+</tbody></table>
+<h5 id="3-1-写：从映射到历史与实例"><a href="#3-1-写：从映射到历史与实例" class="headerlink" title="3.1 写：从映射到历史与实例"></a>3.1 写：从映射到历史与实例</h5><ol>
+<li><strong>接入校验</strong>：读取 <code>mid</code> 对应配置，要求 <code>connectMode=1</code>；检查调用系统、请求数据、<code>moduleName</code>、<code>name</code>、目标 CIT 和映射。每个目标需要有标为关键属性的映射；标记为必填或关键的输入值不能为空。只按配置构造目标字段，支持正则、模板和类型转换。这里是顺序校验，不是责任链。</li>
+<li><strong>syn 预检</strong>：接入服务把映射结果按 CIT 别名组织，调用 <code>/api/check_merge_by_primary_fields</code>。syn 读取 <code>citprimaryfield</code>，找第一组入参包含全部字段的规则，以组内字段共同匹配旧记录，再通过 CIT 字段过滤器验证。缺少任一完整规则组时可返回 <code>primary field required</code>。预检不落实例，也不锁定随后将写入的记录。</li>
+<li><strong>正式写入</strong>：接入服务设置 <code>instancelastMegerPerson=access</code>、<code>instanceDataUpdateTime</code>，传入 <code>operation_history_source=6</code> 和 <code>operation_history_convert_id=mid</code>。默认调用 <code>/api/merge_by_primary_fields/&#123;alias&#125;/&#123;creator&#125;</code>；请求顶层 <code>type</code> 为字符串 <code>&quot;3&quot;</code> 时调用 <code>/api/merge_by_id/&#123;alias&#125;/&#123;creator&#125;</code>，但不跳过上一步共用预检。</li>
+<li><strong>定位和落库</strong>：syn 默认按业务键先查实例，命中取已有 <code>_id</code>，未命中生成 <code>_id</code>。随后执行字段校验、读取旧文档并比较历史，最后执行 <code>updateOne(&#123;_id: id&#125;, &#123;$set: 文档字段&#125;, &#123;upsert: true&#125;)</code>。实际 upsert 过滤器是 <code>_id</code>，不是业务组合键，且写操作前还有存在性检查等步骤。按 ID 合并也会先定位，并且未命中时有生成新 ID 的路径，不应把它当成“只允许更新已有 ID”；该分支还会将输入与已读旧文档合并。</li>
+<li><strong>返回与批量</strong>：单条关键属性写入通常可从响应 <code>param</code> 取到实例 ID，最终应再通过查询确认。syn 合并入口未把内部历史&#x2F;写入调用的返回值传回外层，不能只凭外层 <code>success</code> 证明已落库。<code>/storages/direct</code> 逐条预检和写入，可部分成功，不能依赖它返回逐项 <code>_id</code>，失败后也不会回滚已写项。</li>
+</ol>
+<h5 id="3-2-读：区分-CIT-与消费视图"><a href="#3-2-读：区分-CIT-与消费视图" class="headerlink" title="3.2 读：区分 CIT 与消费视图"></a>3.2 读：区分 CIT 与消费视图</h5><table>
+<thead>
+<tr>
+<th><code>viewid</code> 对应的配置</th>
+<th>实际读取路径</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>直接以 CIT 为来源的传出连接器</td>
+<td>接入层查询配置、映射入参查询字段，验证 <code>connectMode=2</code> 和授权系统，调用 <code>ops-cmdb</code> 的条件分页接口查 MongoDB，再按配置处理输出。</td>
+</tr>
+<tr>
+<td>普通消费视图凭证，或以该视图为来源的传出连接器</td>
+<td>解析凭证后调用 syn 的 <code>/data_consumer/table_data_page_view/&#123;authId&#125;/&#123;needPrefix&#125;/&#123;needLeftJoin&#125;/&#123;needConvert&#125;</code>。syn 根据视图关系构造 Mongo 聚合，按实际配置进行过滤、投影、计数、排序与分页；有模型关联时用 <code>$lookup</code> 和 <code>$unwind</code>，关联&#x2F;保留无匹配项的行为取决于视图及调用参数。</td>
+</tr>
+<tr>
+<td>类型为 2 的 SQL 消费视图</td>
+<td>接入层走 <code>ops-cmdb</code> 的 SQL 视图查询分支，不应归为同一个 Mongo <code>$lookup</code> 路径。</td>
+</tr>
+</tbody></table>
+<p>查询字段名以连接器或视图实际暴露名为准；<code>eq</code> 的值是单个值，<code>in</code> 的值是 JSON 数组，不是序列化后的数组字符串。对外分页大小优先取账号的 <code>maxLimit</code>，否则取 <code>ops.limit</code>（默认回退值为 1000）；这限制单次返回量，不限制请求频率或底层扫描、联表和计数成本。当前通用读流程会先计算 <code>moduleName</code>、<code>name</code> 的必填检查结果，但在下游调用后才据此决定是否返回校验失败。</p>
+<h5 id="3-3-删：先定位，再归档和物理删除"><a href="#3-3-删：先定位，再归档和物理删除" class="headerlink" title="3.3 删：先定位，再归档和物理删除"></a>3.3 删：先定位，再归档和物理删除</h5><ol>
+<li><strong>接入校验</strong>：使用 <code>connectMode=3</code> 的专用连接器，检查系统授权、字段映射与必填后，仍会走写入共用的 syn 关键属性预检。连接器模式 <code>3</code> 和请求 <code>type=&quot;3&quot;</code> 不是一回事。</li>
+<li><strong>定位</strong>：<code>type=&quot;3&quot;</code> 直接读取映射后的 <code>_id</code>；仅传 <code>_id</code> 能否通过前置预检，取决于连接器和模型规则，不能宣传为通用契约。其他 <code>type</code> 对映射数据进行值转换，再到 <code>ops-cmdb</code> 按条件查 <code>_id</code>。条件删除查得多条会报错；<code>type=&quot;1&quot;</code> 查无记录报错，其他条件模式通常跳过无匹配项。删除组合键实例时，连接器应映射并要求传齐组合字段。</li>
+<li><strong>删除</strong>：接入层将目标 <code>_id</code>、连接器来源和 ID 传给 <code>ops-cmdb</code> 的 SDK 删除入口。页面服务执行归档编排，然后调用 syn；syn 清理关系并从实例集合删除。批量删除是逐条处理，不是整批事务。直接调用 syn 实例删除入口并不会经过上述页面服务的归档编排，不等价于对外删除。</li>
+</ol>
+<h4 id="4-来源、历史与审计"><a href="#4-来源、历史与审计" class="headerlink" title="4. 来源、历史与审计"></a>4. 来源、历史与审计</h4><table>
+<thead>
+<tr>
+<th>机制</th>
+<th>谁负责</th>
+<th>能说明什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>最近写入信息</td>
+<td><code>ops-data-access</code> 或页面入口准备、syn 落实例</td>
+<td>实例中的最近修改方、更新时间等。连接器来源码和连接器 ID 是交给历史流程的参数，不等同于实例上永久保留相同字段。</td>
+</tr>
+<tr>
+<td>实例历史与版本</td>
+<td>syn 读取旧实例、比较字段并写历史</td>
+<td>新增记录一份初始快照，版本从 1 开始；更新对比入库对象中参与比较的字段，差异分字段记录，同次变更共享版本和 <code>sameUpdate</code>。无参与比较的字段差异时，不生成更新差异，版本回退。新写入的历史通常携带来源，连接器写入来源为 <code>6</code> 并关联 <code>mid</code>。</td>
+</tr>
+<tr>
+<td>API 调用审计</td>
+<td>接入服务组装后异步提交</td>
+<td>记录调用系统、连接器或视图、结果、耗时等。主路径通过 Kafka 异步发送审计；部分读响应明细可按配置分开写 MongoDB。它不是 syn 的实例版本，也不是资产变更订阅事件。</td>
+</tr>
+<tr>
+<td>删除归档</td>
+<td><code>ops-cmdb</code> 编排</td>
+<td>在应用删除流程中保留迁移前的数据；旧实例历史也有迁往归档库的路径。删除后在主历史集合查不到旧记录，不等于从未生成过历史。</td>
+</tr>
+</tbody></table>
+<p><code>cit_instance_version</code> 是历史版本号，不是乐观锁：更新过滤条件没有带期望版本。历史比较和写入发生在实例更新之前，是彼此独立的操作；不能从历史存在反推实例一定写成功，也不能保证每次失败都没有留下历史。审计也不与实例写入共用事务。</p>
+<h4 id="5-MongoDB-与-Redis-如何配合"><a href="#5-MongoDB-与-Redis-如何配合" class="headerlink" title="5. MongoDB 与 Redis 如何配合"></a>5. MongoDB 与 Redis 如何配合</h4><p><strong>模型缓存</strong>：<code>ops-cmdb</code> 和 syn 使用相同的键格式 <code>&lt;db&gt;_citfieldsinfo_&lt;小写别名&gt;_&lt;env&gt;</code>（默认库标识是 <code>cmdb</code>）。命中时反序列化字段配置，未命中时回源 MongoDB <code>citfieldsinfo</code> 并回填。模型修改路径删除该键，由下次使用模型配置的请求重新加载；共享失效以两服务实际使用同一 Redis 及一致键空间为前提。该回填调用没有显式传入 TTL，不应据此推定部署的实际过期策略。<strong>业务关键属性匹配另查 MongoDB 的 <code>citprimaryfield</code>，不能只看 Redis 表头就判断 syn 会用哪组键。</strong></p>
+<p><strong>视图缓存</strong>：syn 普通消费视图实际读取 Redis。凭证映射 <code>sync_view_credential_&lt;凭证&gt;</code> 和视图关系 <code>sync_table_relation_&lt;查询ID&gt;</code> 未命中后回源 MongoDB，回填有效期为 1 天；部分视图变更路径删除相关键。按视图及聚合条件缓存的 <code>total</code> 有效期为 5 分钟，可能与实时列表不同步。分页 <code>content</code> 仍来自 MongoDB；这不是实例结果缓存。字段翻译还有按路径使用的本地选项缓存及 Redis 选项参数缓存，不代表每一次查询都会走所有缓存。</p>
+<p><strong>各入口是否直接访问 Redis</strong>：接入层正常的连接器读写删、JWT 校验并不直接用 Redis 保存或查询实例；可选的登录 token 缓存写入也不是验签依赖。走普通消费视图时由 syn 查 Redis；写入和删除的 syn 预检会经模型字段缓存。页面模型编辑会删 Redis 键；页面列表和直接 CIT 读仍从 MongoDB 查实例，字段展示可能通过模型缓存。模型缓存读取失败有尝试回源的路径，但回填仍调用 Redis；普通 syn 视图也直接读取 Redis。不能推导出“Redis 不可用时全部接口均可无损降级”。</p>
+<p><strong>一致性边界</strong>：更新模型、重写关键属性规则和删除缓存是多步操作，具体并发场景见第 6.2 节。删缓存不等于自动回填历史实例，也不等于重建唯一索引。</p>
+<h4 id="6-核心读写保证"><a href="#6-核心读写保证" class="headerlink" title="6. 核心读写保证"></a>6. 核心读写保证</h4><table>
+<thead>
+<tr>
+<th>特性</th>
+<th>已实现及边界</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>校验</td>
+<td>这是应用层的业务校验。<code>ops-data-access</code> 检查账号、模式、授权和映射必填；syn 按业务键和模型规则预检，正式写入再次校验。syn 有按字段类型注册的过滤链，关键属性过滤器按入口条件加入，不是每条路径都启用同一组过滤器。</td>
+</tr>
+<tr>
+<td>来源</td>
+<td>这是应用层写入的溯源信息。<code>ops-data-access</code> 为外部连接器写入附上来源码 <code>6</code> 和连接器 ID，页面入口由 <code>ops-cmdb</code> 提供来源，syn 将其写入实例历史；未传来源有默认来源。外部 API 调用审计是另一份记录。</td>
+</tr>
+<tr>
+<td>幂等（是否新增重复实例）</td>
+<td>按关键属性合并时，第一次已成功落库且第二次查得到同一业务键，第二次复用原 <code>_id</code> 做更新，不再新增实例。这不是请求去重：即使业务字段无变化，更新时间和调用审计仍可变化。</td>
+</tr>
+<tr>
+<td>并发</td>
+<td>MongoDB 保证单条文档更新的原子性，不保证业务键查询、分配 <code>_id</code>、写历史和写实例这几步一起完成。首次写入时可能插出两条同业务键实例，详见第 6.1 节；并发更新同一个 <code>_id</code> 时，后写可能覆盖先写的同一字段，两个请求也可能基于同一旧版本分别写历史。</td>
+</tr>
+<tr>
+<td>限流</td>
+<td>对外读取有分页与单页上限；没有在上述接入主链路确认 QPS、并发或批量写入条数限额。读一页也可能包含昂贵的关联和计数。</td>
+</tr>
+<tr>
+<td>事务</td>
+<td>单条 Mongo 更新原子不等于整条业务链路有事务。预检、历史、实例、审计、缓存失效和归档不能作为同一提交单元理解；批量可部分成功。其他服务方法存在会话&#x2F;事务实现，不代表这里的主路径调用了它。</td>
+</tr>
+</tbody></table>
+<h5 id="6-1-并发首写：同一业务键为什么可能有两个-id"><a href="#6-1-并发首写：同一业务键为什么可能有两个-id" class="headerlink" title="6.1 并发首写：同一业务键为什么可能有两个 _id"></a>6.1 并发首写：同一业务键为什么可能有两个 <code>_id</code></h5><p><strong>并发首写</strong>指的是：库里还没有这条资产，两个请求就同时按同一业务键上报。它和“第一条已落库，第二条再上报”不同：后者能查到并复用已有 <code>_id</code>，前者的两个请求都可能在对方落库前查到空结果。</p>
+<p>沿用第 7 节的 <code>LabAsset</code>。这次 A、B 上报的都是 <code>(192.0.2.10, vendor-a, first)</code>，不是同 IP、不同厂商的两条合法资产。</p>
+<table>
+<thead>
+<tr>
+<th>时序</th>
+<th>请求 A</th>
+<th>请求 B</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>按业务键定位</td>
+<td>查 <code>IP + 云厂商</code>，无匹配</td>
+<td>在 A 落库前也查到无匹配</td>
+</tr>
+<tr>
+<td>确定 <code>_id</code></td>
+<td>根据未命中结果生成 <code>ID-1</code></td>
+<td>根据未命中结果生成 <code>ID-2</code></td>
+</tr>
+<tr>
+<td>最终写入</td>
+<td>按 <code>_id=ID-1</code> 执行 upsert</td>
+<td>按 <code>_id=ID-2</code> 执行 upsert</td>
+</tr>
+</tbody></table>
+<p>syn 分配的是每次生成的 UUID，不是由业务键算出的固定 ID。未命中后，正式写入路径还有一次补查机会；如果 B 补查时已能看到 A 的实例，就能复用 <code>ID-1</code>。上表描述的是两边各自最后一次按业务键定位时都没看到对方落库的情况。最终 upsert 只查 <code>_id</code>，不会再按 <code>IP + 云厂商</code> 检查重复。</p>
+<p>如果实例集合没有约束这个组合的唯一索引，两次写入都可能成功，留下业务键相同但 <code>_id</code> 不同的两条记录。CIT 的关键属性配置是应用的匹配规则，不代表数据库已经建立唯一索引。若已存在重复，后续关键属性合并取命中的第一条，不会自动合并或删除另一条。这是从实现可推导的并发场景，不代表线上已发生重复。</p>
+<h5 id="6-2-CIT-配置并发：写入交错与旧缓存回填"><a href="#6-2-CIT-配置并发：写入交错与旧缓存回填" class="headerlink" title="6.2 CIT 配置并发：写入交错与旧缓存回填"></a>6.2 CIT 配置并发：写入交错与旧缓存回填</h5><p><code>ops-cmdb</code> 的模型编辑主路径依次更新 <code>citfieldsinfo</code>、记录配置历史、删除并重建 <code>citprimaryfield</code> 规则，再删除 Redis 字段配置缓存。这不是一次原子提交。当前核对的路径未发现将整个流程串行化的 Redisson 分布式锁，也未发现根据提交版本拒绝过期编辑的检查。旧设计文档里的分布式锁是设想，不是现有保证。</p>
+<ul>
+<li><strong>两个管理员同时改同一 CIT</strong>：例如 A 提交一版字段配置和关键属性规则，在 A 重建规则前，B 已写入自己的字段配置。此时读取方可能看到 B 的字段配置，却读到 A 的规则或旧规则；读取恰好落在删除旧规则和保存新规则之间时，也可能暂时查不到完整规则。两人提交的同一字段配置也可能被后一次写入覆盖，而不是自动合并。</li>
+<li><strong>配置修改与缓存回填同时发生</strong>：读请求在缓存未命中后从 MongoDB 取得旧字段配置，但还没回填。此时管理员提交新配置并成功删缓存；如果读请求随后才回填，就可能把旧配置重新写进 Redis。后续请求可能从 Redis 取得旧字段定义，却从 MongoDB 读到新的关键属性规则。只给管理员的写操作加锁，也不会阻止未参与同一把锁的读请求这样回填。</li>
+</ul>
+<p>以上记录的是操作交错时可能出现的结果，不是已确认的线上故障。</p>
+<h4 id="7-案例：两条同-IP-资产的生命周期"><a href="#7-案例：两条同-IP-资产的生命周期" class="headerlink" title="7. 案例：两条同 IP 资产的生命周期"></a>7. 案例：两条同 IP 资产的生命周期</h4><p>一个外部系统向 CMDB 同步两条操作系统资产。两条记录都使用 <code>192.0.2.10</code>，但分别属于 <code>vendor-a</code> 和 <code>vendor-b</code>。以下用示例模型 <code>LabAsset</code> 串起建模、入库、查询、编辑和删除，<code>ID-A</code>、<code>ID-B</code> 代表各自实际生成的 <code>_id</code>。</p>
+<h5 id="7-1-建模：定义什么算同一条记录"><a href="#7-1-建模：定义什么算同一条记录" class="headerlink" title="7.1 建模：定义什么算同一条记录"></a>7.1 建模：定义什么算同一条记录</h5><p>管理员在 <code>ops-cmdb</code> 页面定义 <code>assetIp</code>、<code>cloudVendor</code> 和 <code>label</code>，唯一一组业务关键属性为 <code>assetIp + cloudVendor</code>，显示名称 <code>label</code> 不参与匹配。字段配置存到 MongoDB 的 <code>citfieldsinfo</code>，匹配规则另存到 <code>citprimaryfield</code>。新增模型定义不会自动创建资产记录。模型编辑时，<code>ops-cmdb</code> 删除对应字段配置缓存，后续使用该配置时再从 MongoDB 回源；实例值不存放在这个 Redis 缓存中。</p>
+<h5 id="7-2-写入：同键更新，同-IP-不同厂商分别入库"><a href="#7-2-写入：同键更新，同-IP-不同厂商分别入库" class="headerlink" title="7.2 写入：同键更新，同 IP 不同厂商分别入库"></a>7.2 写入：同键更新，同 IP 不同厂商分别入库</h5><p>外部系统首次上报 <code>(192.0.2.10, vendor-a, first)</code>。<code>ops-data-access</code> 按写入连接器完成鉴权、字段映射和必填检查，再交给 syn 预检；如果这里漏了厂商，会先被连接器拦下。syn 从 <code>citprimaryfield</code> 取匹配规则，通过字段配置缓存获取校验所需的模型定义。预检本身不新增实例。</p>
+<p>正式合并时，syn 用 <code>IP + 云厂商</code> 查询，未命中便分配 <code>ID-A</code>，先在 <code>labasset_updatehistorycit_data</code> 写入版本 <code>1</code> 的初始快照，再按 <code>_id=ID-A</code> 将当前值写入 <code>labasset_instance_data</code>。历史通过 <code>citId=ID-A</code> 关联实例，并记录连接器来源 <code>6</code> 和连接器 ID；接入层另外异步记录 API 调用，两者不是同一份日志。</p>
+<p>再次上报同一组合、名称改为 <code>second</code> 时，syn 命中 <code>ID-A</code>，按原 <code>_id</code> 更新实例，并把 <code>label</code> 的 <code>first → second</code> 记成字段差异历史。若内容不变，通常不会再产生业务字段差异，也不会新增实例；这不等于请求被去重。上报相同 IP、厂商为 <code>vendor-b</code> 时，组合键不同，正常串行写入会创建独立的 <code>ID-B</code>。这依赖实例集合没有额外用 IP 单字段限制唯一性，并不意味着并发首写没有竞争。</p>
+<p>如果这条资产改由管理员在页面首次登记，<code>ops-cmdb</code> 会在未传 <code>_id</code> 时先分配 ID，再交给 syn 校验并写入历史和实例，而不是走外部接口的按业务键查找并复用 <code>_id</code> 的流程。内部系统也可以直接走 syn 的关键属性合并接口，复用业务键定位、模型校验、历史和实例写入，但不经过 <code>ops-data-access</code> 的连接器映射、授权和调用审计。</p>
+<h5 id="7-3-查询与编辑：不同入口读的是同一批实例"><a href="#7-3-查询与编辑：不同入口读的是同一批实例" class="headerlink" title="7.3 查询与编辑：不同入口读的是同一批实例"></a>7.3 查询与编辑：不同入口读的是同一批实例</h5><p>外部系统只按 <code>192.0.2.10</code> 查列表时，可以同时得到 <code>ID-A</code> 和 <code>ID-B</code>；需要单条时，加上 <code>vendor-a</code> 条件才能选中 <code>ID-A</code>。走直接 CIT 传出连接器时，<code>ops-data-access</code> 将查询交给 <code>ops-cmdb</code> 查实例集合；走普通消费视图时，则交给 syn，syn 从 Redis 读取或回填视图配置及计数，分页内容仍由 MongoDB 查询。两条路径的字段名、投影和展示值可因配置而不同，不代表底层存了两份实例。</p>
+<p>管理员也可以在 <code>ops-cmdb</code> 的实例列表看到同一条 <code>ID-A</code>，并把名称改为 <code>third</code>。页面保存使用已有 <code>_id</code> 定位，将操作人、页面来源和新字段值交给 syn 校验及入库；syn 给同一实例记录 <code>second → third</code> 的历史。后续外部查询读取的是更新后的当前值，而不是从历史集合重建记录。</p>
+<h5 id="7-4-删除：归档后移除目标实例，不影响同-IP-的另一条"><a href="#7-4-删除：归档后移除目标实例，不影响同-IP-的另一条" class="headerlink" title="7.4 删除：归档后移除目标实例，不影响同 IP 的另一条"></a>7.4 删除：归档后移除目标实例，不影响同 IP 的另一条</h5><p>当外部系统下线 <code>vendor-a</code> 的资产时，删除连接器把 IP 和厂商映射为删除条件。<code>ops-data-access</code> 完成接入校验及 syn 预检后，通过 <code>ops-cmdb</code> 条件查询定位 <code>ID-A</code>。这个模型只有一组组合键，仅传 IP 无法通过关键属性预检；若其他模型的配置允许仅按 IP 进入条件查询，查出多条也会拒绝删除。按 <code>_id</code> 模式直接用映射后的 <code>ID-A</code> 定位，但仍须通过共用预检。</p>
+<p>随后 <code>ops-cmdb</code> 读取并归档原实例，再委托 syn 清理关联和删除主库中的 <code>ID-A</code>。这两条同 IP 记录中，只有 <code>ID-B</code> 仍在当前实例集合；<code>ID-A</code> 的旧版本历史也有迁往归档库的路径。页面删除从已选实例 <code>_id</code> 和页面权限检查起步，随后进入同样的归档与删除链路；直接调用 syn 的底层实例删除则不包含 <code>ops-cmdb</code> 的归档编排。</p>
+<h4 id="8-优化点（不是现有保证）"><a href="#8-优化点（不是现有保证）" class="headerlink" title="8. 优化点（不是现有保证）"></a>8. 优化点（不是现有保证）</h4><ol>
+<li><strong>业务键唯一性和并发写入</strong>：对业务键明确且可固定的 CIT，先清理存量重复、明确空值和多组规则语义，再评估组合唯一索引及业务键原子 upsert；对需要防覆盖的字段设计版本条件写和冲突响应，而不是仅记录历史版本。</li>
+<li><strong>写入结果与历史一致性</strong>：优先让 syn 真实传播写入失败；明确历史应代表尝试还是已提交变更。若要求实例与历史原子提交，需实际改造事务边界，或使用可恢复的变更机制，并让批量返回逐条结果。</li>
+<li><strong>模型缓存一致性</strong>：对齐跨服务键空间，明确模型与关键规则的更新顺序、缓存失效与回源策略。串行化管理员写入只能约束写者，不能单独消除读请求回填旧值的窗口；对高一致性模型可再评估版本化缓存。</li>
+<li><strong>读取和批量负载</strong>：按真实查询条件检查执行计划和联表索引，区分分页数据与计数成本；将单页保护与 QPS、并发、批量大小、下游超时及读写隔离分开设计。不要把增加分页上限当成吞吐优化。</li>
+</ol>
 <h2 id="12-AI-Extra"><a href="#12-AI-Extra" class="headerlink" title="12.. AI Extra"></a>12.. AI Extra</h2><ul>
 <li><p>AI 使用理解与展望</p>
 <ol>
